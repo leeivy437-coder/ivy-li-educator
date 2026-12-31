@@ -1,18 +1,17 @@
 const translations = {
   zh: {
-    nav_philosophy: "教學理念",
-    nav_works: "互動作品",
-    nav_background: "專業背景",
-    nav_contact: "聯絡方式",
+    nav_home: "書院序章",
+    nav_works: "理念與作品",
+    nav_background: "履歷與聯絡",
     hero_title: "以探究啟迪思維，以雙語連結世界",
     hero_subtitle:
-      "李竹（Ivy Li Zhu）｜香港註冊教師，深耕中文與數學教育十三載，結合 IB 探究教學、融合支援與原創遊戲化課堂設計。",
-    hero_cta: "體驗原創互動教學作品",
+      "李竹（Ivy Li Zhu）｜香港註冊教師，深耕中文與數學教育十三載，結合 IB 探究教學、融合支援、琵琶八級中樂美育與原創遊戲化課堂設計。",
+    hero_cta: "展開教學畫卷與互動作品",
     phil_heading: "讓每個孩子在雙語與思維探索中看見成長",
     phil_p1:
       "我深信教育的本質在於點燃好奇心，並為不同起點的學生搭建清晰的鷹架。過去十三年在香港小學擔任中文、普通話及數學教師與科主席的歷程中，我持續將語言素養、數理邏輯與正向激勵融為一體。",
     phil_p2:
-      "面向香港國際學校的多元文化課室，我結合香港大學對外漢語與 IB 教學訓練、數學雙學位背景，以及香港教育局融合教育基礎課程所學，設計具互動性與差異化的學習體驗，讓學生既敢於表達，也樂於思考。",
+      "面向香港國際學校的多元文化課室，我結合香港大學對外漢語與 IB 教學訓練、數學雙學位背景，以及香港教育局融合教育基礎課程所學，設計具互動性與差異化的學習體驗。",
     pillar1_t: "雙語探究與國際課程實踐",
     pillar1_d:
       "持有香港大學對外漢語教學碩士及 IBDP、IBMYP 教學證書，並獲普通話水平測試二級甲等，擅長在跨文化語境中引導學生建立語感與高階閱讀寫作能力。",
@@ -69,19 +68,18 @@ const translations = {
     footer_copy: "© 2026 李竹（Ivy Li Zhu）· 香港註冊教師個人教學網站",
   },
   en: {
-    nav_philosophy: "Philosophy",
-    nav_works: "Interactive Works",
-    nav_background: "Background",
-    nav_contact: "Contact",
+    nav_home: "Prologue",
+    nav_works: "Philosophy & Works",
+    nav_background: "Credentials & Contact",
     hero_title: "Inspiring Inquiry Across Chinese & Mathematics",
     hero_subtitle:
-      "Ivy Li Zhu | Hong Kong Registered Teacher with 13 years of teaching leadership, uniting IB inquiry pedagogy, inclusive SEN support, and original interactive Chinese learning games.",
-    hero_cta: "Explore Interactive Teaching Works",
+      "Ivy Li Zhu | Hong Kong Registered Teacher with 13 years of teaching leadership, uniting IB inquiry pedagogy, inclusive SEN support, Grade 8 Pipa arts, and original interactive Chinese learning games.",
+    hero_cta: "Unroll Portfolio & Interactive Works",
     phil_heading: "Helping Every Learner Grow Through Bilingual Inquiry",
     phil_p1:
-      "I believe education begins with sparking curiosity and building clear scaffolds for learners of every background. Across 13 years teaching Chinese, Putonghua, and Mathematics in Hong Kong primary schools, including service as Panel Chair, I have woven language fluency, mathematical reasoning, and positive reinforcement into daily classroom practice.",
+      "I believe education begins with sparking curiosity and building clear scaffolds for learners of every background. Across 13 years teaching Chinese, Putonghua, and Mathematics in Hong Kong primary schools, including service as Panel Chair, I have woven language fluency, mathematical reasoning, and positive reinforcement into daily practice.",
     phil_p2:
-      "For Hong Kong's multicultural international classrooms, I bring HKU training in Teaching Chinese as a Second Language with IBDP and IBMYP certification, dual degrees in Mathematics, and EDB-commissioned inclusive education training to create engaging, differentiated learning experiences.",
+      "For Hong Kong's multicultural international classrooms, I bring HKU training in Teaching Chinese as a Second Language with IBDP and IBMYP certification, dual degrees in Mathematics, and EDB-commissioned inclusive education training.",
     pillar1_t: "Bilingual IB & TCSL Pedagogy",
     pillar1_d:
       "Master of Teaching Chinese as a Second Language (HKU) with IBDP & IBMYP Teaching Certificate and Putonghua PSC Grade 2A, guiding students toward confident expression and literacy.",
@@ -139,6 +137,9 @@ const translations = {
   },
 };
 
+// Progressive enhancement for scroll reveal
+document.documentElement.classList.add("js-ready");
+
 function setLanguage(lang) {
   const dict = translations[lang] || translations.zh;
   document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
@@ -159,10 +160,76 @@ document.querySelectorAll(".lang-opt").forEach((btn) => {
   btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
 });
 
+// Reveal elements & scene parallax scale on scroll
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// Track active chapter for header theme & nav underline
+const scenes = Array.from(document.querySelectorAll(".scene"));
+const navLinks = Array.from(document.querySelectorAll(".nav-link"));
 const header = document.getElementById("siteHeader");
-function syncHeader() {
+const indigoSection = document.getElementById("scene-indigo");
+
+const sceneObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in-view");
+        const id = entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-current", link.getAttribute("data-chapter") === id);
+        });
+      }
+    });
+  },
+  { threshold: 0.3 }
+);
+
+scenes.forEach((s) => sceneObserver.observe(s));
+
+function syncHeaderTheme() {
   if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 36);
+  const scrolled = window.scrollY > 36;
+  header.classList.toggle("is-scrolled", scrolled);
+  if (indigoSection) {
+    const rect = indigoSection.getBoundingClientRect();
+    const inDark = rect.top <= 72;
+    header.classList.toggle("is-dark-zone", inDark);
+  }
 }
-window.addEventListener("scroll", syncHeader, { passive: true });
-syncHeader();
+
+window.addEventListener("scroll", syncHeaderTheme, { passive: true });
+syncHeaderTheme();
+
+// Smooth ink-scroll veil transition when clicking chapter navigation
+const veil = document.getElementById("chapterVeil");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll("[data-chapter]").forEach((trigger) => {
+  trigger.addEventListener("click", (e) => {
+    const targetId = trigger.getAttribute("data-chapter");
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    if (reducedMotion || !veil) return;
+
+    e.preventDefault();
+    veil.classList.add("is-active");
+    window.setTimeout(() => {
+      targetEl.scrollIntoView({ behavior: "auto" });
+      window.setTimeout(() => {
+        veil.classList.remove("is-active");
+      }, 90);
+    }, 220);
+  });
+});

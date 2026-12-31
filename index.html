@@ -3,27 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>李竹 Ivy Li Zhu — 中文與數學科教育工作者 | Educator Portfolio</title>
-  <meta name="description" content="李竹（Ivy Li Zhu）香港註冊教師個人教學網站：13 年香港小學中文、普通話及數學教學經驗，持有港大對外漢語教學碩士（IBDP/IBMYP 證書）、數學理學碩士、EDB 融合教育基礎課程及原創互動中文學習遊戲。" />
+  <title>李竹 Ivy Li Zhu — 中文與數學科教育工作者 | 新中式個人教學畫卷</title>
+  <meta name="description" content="李竹（Ivy Li Zhu）香港註冊教師個人教學網站：13 年香港小學中文、普通話及數學教學經驗，持有港大對外漢語教學碩士（IBDP/IBMYP 證書）、數學理學碩士、EDB 融合教育基礎課程、琵琶八級及原創互動中文學習遊戲。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll-unroll transition veil when jumping between chapters -->
+  <div class="chapter-veil" id="chapterVeil" aria-hidden="true"></div>
+
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Ivy Li Zhu Home">
-        <span class="brand-zh">李竹</span>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="brand-en">Ivy Li Zhu</span>
+      <a class="brand" href="#scene-hero" data-chapter="scene-hero" aria-label="Ivy Li Zhu Home">
+        <span class="seal-mark" aria-hidden="true">李竹</span>
+        <span class="brand-text">
+          <span class="brand-zh">李竹</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-en">Ivy Li Zhu</span>
+        </span>
       </a>
+
       <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#philosophy" data-i18n="nav_philosophy">教學理念</a>
-        <a href="#works" data-i18n="nav_works">互動作品</a>
-        <a href="#background" data-i18n="nav_background">專業背景</a>
-        <a href="#contact" data-i18n="nav_contact">聯絡方式</a>
+        <a href="#scene-hero" data-chapter="scene-hero" class="nav-link is-current" data-i18n="nav_home">書院序章</a>
+        <a href="#scene-works" data-chapter="scene-works" class="nav-link" data-i18n="nav_works">理念與作品</a>
+        <a href="#scene-indigo" data-chapter="scene-indigo" class="nav-link" data-i18n="nav_background">履歷與聯絡</a>
       </nav>
+
       <div class="lang-switch" role="radiogroup" aria-label="Language Switch">
         <button type="button" class="lang-opt is-active" data-lang="zh" aria-checked="true" role="radio">繁中</button>
         <button type="button" class="lang-opt" data-lang="en" aria-checked="false" role="radio">EN</button>
@@ -31,69 +38,80 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-pattern" aria-hidden="true"></div>
+  <main>
+    <!-- ================================================================
+         SCENE 1: 雅緻竹韻琵琶書院 (Hero + Philosophy Introduction)
+         ================================================================ -->
+    <section class="scene scene-pipa" id="scene-hero">
+      <div class="scene-bg" style="background-image: url('assets/bg-pipa.jpg');" aria-hidden="true"></div>
+      <div class="scene-tint scene-tint-pipa" aria-hidden="true"></div>
+
       <div class="container hero-inner">
-        <h1 class="hero-title" data-i18n="hero_title">以探究啟迪思維，以雙語連結世界</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          李竹（Ivy Li Zhu）｜香港註冊教師，深耕中文與數學教育十三載，結合 IB 探究教學、融合支援與原創遊戲化課堂設計。
-        </p>
-        <div class="hero-action">
-          <a class="btn-primary" href="#works" data-i18n="hero_cta">體驗原創互動教學作品</a>
+        <div class="hero-content reveal">
+          <h1 class="hero-title" data-i18n="hero_title">以探究啟迪思維，以雙語連結世界</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            李竹（Ivy Li Zhu）｜香港註冊教師，深耕中文與數學教育十三載，結合 IB 探究教學、融合支援、琵琶八級中樂美育與原創遊戲化課堂設計。
+          </p>
+          <div class="hero-action">
+            <a class="btn-primary" href="#scene-works" data-chapter="scene-works" data-i18n="hero_cta">展開教學畫卷與互動作品</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TEACHING PHILOSOPHY -->
-    <section class="section section-light" id="philosophy">
-      <div class="container editorial-split">
-        <div class="editorial-lead">
-          <h2 data-i18n="phil_heading">讓每個孩子在雙語與思維探索中看見成長</h2>
-          <p data-i18n="phil_p1">
-            我深信教育的本質在於點燃好奇心，並為不同起點的學生搭建清晰的鷹架。過去十三年在香港小學擔任中文、普通話及數學教師與科主席的歷程中，我持續將語言素養、數理邏輯與正向激勵融為一體。
-          </p>
-          <p data-i18n="phil_p2">
-            面向香港國際學校的多元文化課室，我結合香港大學對外漢語與 IB 教學訓練、數學雙學位背景，以及香港教育局融合教育基礎課程所學，設計具互動性與差異化的學習體驗，讓學生既敢於表達，也樂於思考。
-          </p>
+    <!-- ================================================================
+         SCENE 2: 宋韻青綠水墨 (Teaching Philosophy + Original Chinese Games)
+         ================================================================ -->
+    <section class="scene scene-celadon" id="scene-works">
+      <div class="scene-bg" style="background-image: url('assets/bg-celadon.jpg');" aria-hidden="true"></div>
+      <div class="scene-tint scene-tint-celadon" aria-hidden="true"></div>
+
+      <div class="container scene-content">
+        <!-- Philosophy Editorial Split -->
+        <div class="editorial-split reveal">
+          <div class="editorial-lead">
+            <h2 data-i18n="phil_heading">讓每個孩子在雙語與思維探索中看見成長</h2>
+            <p data-i18n="phil_p1">
+              我深信教育的本質在於點燃好奇心，並為不同起點的學生搭建清晰的鷹架。過去十三年在香港小學擔任中文、普通話及數學教師與科主席的歷程中，我持續將語言素養、數理邏輯與正向激勵融為一體。
+            </p>
+            <p data-i18n="phil_p2">
+              面向香港國際學校的多元文化課室，我結合香港大學對外漢語與 IB 教學訓練、數學雙學位背景，以及香港教育局融合教育基礎課程所學，設計具互動性與差異化的學習體驗。
+            </p>
+          </div>
+
+          <div class="pillars-list">
+            <article class="pillar-item reveal" style="--delay: 80ms;">
+              <h3 data-i18n="pillar1_t">雙語探究與國際課程實踐</h3>
+              <p data-i18n="pillar1_d">
+                持有香港大學對外漢語教學碩士及 IBDP、IBMYP 教學證書，並獲普通話水平測試二級甲等，擅長在跨文化語境中引導學生建立語感與高階閱讀寫作能力。
+              </p>
+            </article>
+            <article class="pillar-item reveal" style="--delay: 160ms;">
+              <h3 data-i18n="pillar2_t">數理思維與奧數啟迪</h3>
+              <p data-i18n="pillar2_d">
+                具備香港教育大學數學教育學士、香港城市大學／巴黎第九大學金融與精算數學理學碩士，並為中國奧林匹克數學貳級教練員，重視概念建構與解難遷移。
+              </p>
+            </article>
+            <article class="pillar-item reveal" style="--delay: 240ms;">
+              <h3 data-i18n="pillar3_t">融合支援與中華美育涵養</h3>
+              <p data-i18n="pillar3_d">
+                修畢香港教育局「照顧不同學習需要」網上基礎課程，實踐三層分層支援；同時持有中國民族管弦樂學會琵琶八級證書及鋼琴五級資格，積極推動校園中樂與文化活動。
+              </p>
+            </article>
+          </div>
         </div>
 
-        <div class="pillars-list">
-          <article class="pillar-item">
-            <h3 data-i18n="pillar1_t">雙語探究與國際課程實踐</h3>
-            <p data-i18n="pillar1_d">
-              持有香港大學對外漢語教學碩士及 IBDP、IBMYP 教學證書，並獲普通話水平測試二級甲等，擅長在跨文化語境中引導學生建立語感與高階閱讀寫作能力。
-            </p>
-          </article>
-          <article class="pillar-item">
-            <h3 data-i18n="pillar2_t">數理思維與奧數啟迪</h3>
-            <p data-i18n="pillar2_d">
-              具備香港教育大學數學教育學士、香港城市大學／巴黎第九大學金融與精算數學理學碩士，並為中國奧林匹克數學貳級教練員，重視概念建構與解難遷移。
-            </p>
-          </article>
-          <article class="pillar-item">
-            <h3 data-i18n="pillar3_t">融合支援與中華美育涵養</h3>
-            <p data-i18n="pillar3_d">
-              修畢香港教育局「照顧不同學習需要」網上基礎課程，實踐三層分層支援；同時持有中國民族管弦樂學會琵琶八級證書及鋼琴五級資格，積極推動校園中樂與文化活動。
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <hr class="scroll-divider" />
 
-    <!-- INTERACTIVE TEACHING WORKS -->
-    <section class="section section-mist" id="works">
-      <div class="container">
-        <div class="section-intro">
+        <!-- Interactive Works Showcase -->
+        <div class="section-intro reveal">
           <h2 data-i18n="works_heading">原創互動中文學習作品</h2>
           <p data-i18n="works_intro">
             結合遊戲化正向激勵與香港教育局規範字形，為小學生及不同學習需要學生自主設計的網頁互動練習，支援電腦與平板即點即玩。
           </p>
         </div>
 
-        <!-- Project 1 -->
-        <article class="work-feature">
+        <article class="work-feature reveal">
           <div class="work-media">
             <img src="assets/hanzi-island.png" alt="漢字精靈進化島互動學習系統預覽" loading="lazy" />
           </div>
@@ -109,8 +127,7 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article class="work-feature work-feature-reverse">
+        <article class="work-feature work-feature-reverse reveal">
           <div class="work-media">
             <img src="assets/beach-landing.png" alt="搶灘登陸漢字特攻隊互動練習預覽" loading="lazy" />
           </div>
@@ -128,17 +145,22 @@
       </div>
     </section>
 
-    <!-- BACKGROUND & CREDENTIALS -->
-    <section class="section section-light" id="background">
-      <div class="container">
-        <div class="section-intro">
+    <!-- ================================================================
+         SCENE 3: 黛藍流金卷軸 (Background, Credentials & Contact QR)
+         ================================================================ -->
+    <section class="scene scene-indigo" id="scene-indigo">
+      <div class="scene-bg" style="background-image: url('assets/bg-indigo.jpg');" aria-hidden="true"></div>
+      <div class="scene-tint scene-tint-indigo" aria-hidden="true"></div>
+
+      <div class="container scene-content">
+        <div class="section-intro reveal">
           <h2 data-i18n="bg_heading">學術履歷與專業資格</h2>
           <p data-i18n="bg_intro">
             香港教育局註冊教師（已通過《基本法》測試），兼具語文與數學雙專科訓練、傳統名校科務領導及跨文化教學經驗。
           </p>
         </div>
 
-        <div class="bg-grid">
+        <div class="bg-grid reveal">
           <div class="bg-column">
             <h3 class="bg-col-title" data-i18n="edu_heading">學歷背景</h3>
             <ul class="timeline-list">
@@ -207,36 +229,36 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CONTACT & QR CODE -->
-    <section class="section section-navy" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <h2 data-i18n="contact_heading">歡迎交流與面試洽談</h2>
-          <p data-i18n="contact_desc">
-            期待加入香港國際學校教學團隊，為中文科、普通話科或數學科課堂注入專業深度、創新科技與文化溫度。
-          </p>
-          <dl class="contact-details">
-            <div>
-              <dt data-i18n="c_phone_l">聯絡電話</dt>
-              <dd><a href="tel:+85291402860">(+852) 9140 2860</a></dd>
-            </div>
-            <div>
-              <dt data-i18n="c_email_l">電子郵箱</dt>
-              <dd><a href="mailto:leeivy437@gmail.com">leeivy437@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt data-i18n="c_lang_l">教學語言</dt>
-              <dd data-i18n="c_lang_v">普通話（母語，PSC 二級甲等）、粵語（近母語）、英語（流利）</dd>
-            </div>
-          </dl>
-        </div>
+        <hr class="scroll-divider scroll-divider-dark" />
 
-        <div class="qr-panel">
-          <img src="assets/portfolio-qr.png" alt="李竹個人教學網站二維碼" class="qr-img" />
-          <p class="qr-caption" data-i18n="qr_caption">掃描二維碼，於手機或平板隨時瀏覽個人簡介與體驗互動教學作品</p>
+        <!-- Contact & QR -->
+        <div class="contact-grid reveal" id="contact">
+          <div class="contact-info">
+            <h2 data-i18n="contact_heading">歡迎交流與面試洽談</h2>
+            <p data-i18n="contact_desc">
+              期待加入香港國際學校教學團隊，為中文科、普通話科或數學科課堂注入專業深度、創新科技與文化溫度。
+            </p>
+            <dl class="contact-details">
+              <div>
+                <dt data-i18n="c_phone_l">聯絡電話</dt>
+                <dd><a href="tel:+85291402860">(+852) 9140 2860</a></dd>
+              </div>
+              <div>
+                <dt data-i18n="c_email_l">電子郵箱</dt>
+                <dd><a href="mailto:leeivy437@gmail.com">leeivy437@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt data-i18n="c_lang_l">教學語言</dt>
+                <dd data-i18n="c_lang_v">普通話（母語，PSC 二級甲等）、粵語（近母語）、英語（流利）</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="qr-panel">
+            <img src="assets/portfolio-qr.png" alt="李竹個人教學網站二維碼" class="qr-img" />
+            <p class="qr-caption" data-i18n="qr_caption">掃描二維碼，於手機或平板隨時瀏覽個人簡介與體驗互動教學作品</p>
+          </div>
         </div>
       </div>
     </section>
