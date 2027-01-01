@@ -34,6 +34,11 @@ const translations = {
     w2_desc:
       "分為「六大字形結構拼字射擊（152 字）」與「課本詞語造句（12 據點）」雙模式，支援粵語及普通話雙語發音切換、拼音輔助與軍銜晉升系統，幫助學生系統掌握左右、上下、包圍等字形結構及詞語運用。",
     w2_cta: "立即體驗搶灘登陸・漢字特攻隊",
+    w3_title: "寒夜尋父記｜幫黃香寫《尋人啟事》",
+    w3_meta: "情境式中文寫作 · 人物外貌描寫互動課堂",
+    w3_desc:
+      "以中華傳統孝道故事「黃香尋父」為情境主軸，引導學生透過故事闖關、細節觀察與結構鷹架，學習撰寫生動具體的人物外貌描寫與《尋人啟事》，將品德情意教育與實用寫作技巧自然融合。",
+    w3_cta: "立即體驗寒夜尋父記互動寫作",
     bg_heading: "學術履歷與專業資格",
     bg_intro:
       "香港教育局註冊教師（已通過《基本法》測試），兼具語文與數學雙專科訓練、傳統名校科務領導及跨文化教學經驗。",
@@ -102,6 +107,11 @@ const translations = {
     w2_desc:
       "Features two game modes covering 6 Chinese character structures (152 characters) and 12 vocabulary sentence-building outposts, with dual Cantonese/Putonghua audio, Pinyin toggles, and rank progression.",
     w2_cta: "Launch Beach Landing: Hanzi Squad",
+    w3_title: "Winter Quest: Helping Huang Xiang Write a Notice",
+    w3_meta: "Contextual Chinese Writing · Character Description Workshop",
+    w3_desc:
+      "Anchored in the classic Chinese filial piety story of Huang Xiang searching for his father, this interactive lesson guides students through story exploration and writing scaffolds to craft vivid physical descriptions and practical notices.",
+    w3_cta: "Launch Huang Xiang Interactive Lesson",
     bg_heading: "Academic & Professional Background",
     bg_intro:
       "Hong Kong Registered Teacher (EDB, Basic Law Test passed) combining dual specialization in Chinese and Mathematics with panel leadership and international school readiness.",

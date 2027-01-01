@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寒夜尋父記｜幫黃香寫《尋人啟事》互動教學網頁</title>
+  <link rel="stylesheet" href="./styles.css?v=20261231l" />
+</head>
+<body>
+  <!-- 全場情境大氣動態畫布（飄雪／螢火蟲／落葉／魔法星塵／暖金光斑） -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- 輕提示 Toast -->
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       常駐頂部進度卷軸導覽列
+       ====================================================================== -->
+  <header class="top-nav">
+    <div class="brand-pill">
+      <span class="brand-seal">尋</span>
+      <span>寒夜尋父記・互動課堂</span>
+    </div>
+
+    <nav class="stage-tabs" aria-label="課堂步驟導覽">
+      <button type="button" class="stage-tab active" data-act="cover" onclick="goAct('cover')">🏮 封面</button>
+      <button type="button" class="stage-tab" data-act="act1" onclick="goAct('act1')">① 寒夜尋父</button>
+      <button type="button" class="stage-tab" data-act="act2" onclick="goAct('act2')">② 五官放大鏡</button>
+      <button type="button" class="stage-tab" data-act="act3" onclick="goAct('act3')">③ AI 魔法師</button>
+      <button type="button" class="stage-tab" data-act="act4" onclick="goAct('act4')">④ 尋人啟事</button>
+      <button type="button" class="stage-tab" data-act="actShowcase" onclick="goAct('actShowcase')">⑤ 佳作賞析</button>
+      <button type="button" class="stage-tab" data-act="act5" onclick="goAct('act5')">⑥ 團圓結語</button>
+    </nav>
+
+    <div class="top-right-tools">
+      <button type="button" class="icon-chip" id="btnFontFamily" onclick="toggleFontFamily()" title="切換標楷體或黑體">字：標楷體</button>
+      <button type="button" class="icon-chip" id="btnFontSize" onclick="toggleLargeFont()" title="放大全站字體">放大字體</button>
+      <button type="button" class="icon-chip" onclick="toggleFullscreen()" title="切換全屏投影">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       主舞台容器（6 大幕）
+       ====================================================================== -->
+  <main class="main-stage">
+
+    <!-- ▸ 序幕：封面頁 -->
+    <section id="screen-cover" class="act-screen cover-screen active">
+      <div class="cover-bg-motion"></div>
+      <div class="lamp-glow-spot cover-lantern-glow"></div>
+      <div class="cover-overlay"></div>
+      <div class="cover-content">
+        <span class="cover-badge">柴灣角天主教小學｜三年級中文科・寫作四《我最喜歡的人》</span>
+        <h1 class="cover-title">寒夜尋父記</h1>
+        <p class="cover-subtitle">小神探外貌特訓營 —— 幫黃香寫《尋人啟事》</p>
+        <p class="cover-desc">
+          北風呼呼吹著，黃香爸爸因樂於助人至今未歸！<br />
+          各位三年級小神探，請一邊聽故事、用放大鏡找齊外貌四字詞，再運用 AI 小作家魔法卡，幫黃香寫出清楚生動的《尋人啟事》吧！
+        </p>
+
+        <div class="cover-legend">
+          <span class="legend-pill-red">🔴 硃砂紅＝人物外貌四字詞</span>
+          <span class="legend-pill-blue">🔵 青墨藍＝性格美德與神態詞</span>
+        </div>
+
+        <div class="cover-cta-row">
+          <button type="button" class="btn-lantern" id="btnCoverStart" onclick="startLessonFromCover()">
+            🏮 點亮燈籠・開始尋父
+          </button>
+          <button type="button" class="btn-ghost-light" onclick="goAct('act2')">
+            🔎 直達神探五官放大鏡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸ 第一幕（0'–5' 引入）：〈寒夜尋父記〉情境劇場 -->
+    <section id="screen-act1" class="act-screen story-screen">
+      <div id="storyBgLayer" class="story-bg-layer"></div>
+      <div id="storyGlowLayer" class="story-glow-layer"></div>
+      <div class="story-bg-vignette"></div>
+
+      <!-- 頂部場次進度與模式開關 -->
+      <div class="story-topbar">
+        <div id="scenePills" class="scene-pills"></div>
+        <div class="story-mode-controls">
+          <button type="button" id="btnHighlightMode" class="mode-switch-btn highlight-on" onclick="toggleStoryHighlightMode()">
+            ✨ 即時彈卡＋紅藍亮顯
+          </button>
+          <button type="button" class="mode-switch-btn" onclick="collectAllCurrentFrameClues()">
+            📥 收錄本場全部四字詞
+          </button>
+        </div>
+      </div>
+
+      <!-- 旁白讀到四字詞時同步彈出的大字詞卡 -->
+      <div id="idiomPopupStage" class="idiom-popup-stage" aria-live="polite"></div>
+
+      <!-- 場景互動彩蛋觸發鈕（點典故／角色提示） -->
+      <div id="sceneEasterEgg" class="scene-interactive-trigger" style="display:none;" onclick="triggerEasterEgg()"></div>
+
+      <!-- 下方大字幕對話框（字體鎖定 >= 22px） -->
+      <div class="story-dialogue-dock">
+        <div class="speaker-portrait-wrap">
+          <div class="speaker-avatar-ring" onclick="playCurrentStoryNarration()" title="點擊聽粵語朗讀">
+            <img id="storyAvatar" src="./assets/avatar_huangxiang.png" alt="角色頭像" />
+          </div>
+          <span id="storySpeakerTag" class="speaker-name-tag">黃香</span>
+        </div>
+
+        <div class="dialogue-body">
+          <div class="dialogue-header-row">
+            <span id="storySceneTitle" class="scene-title-badge">場次一</span>
+            <span style="font-size:18px;color:#6E5B3B;font-weight:bold;">💡 點擊紅藍四字詞即讀粵語並收入線索袋</span>
+          </div>
+
+          <div id="storyThinkBanner" class="think-card-banner" style="display:none;"></div>
+
+          <div id="storyDialogueText" class="dialogue-text highlight-visible"></div>
+
+          <div class="dialogue-actions">
+            <div class="action-group">
+              <button type="button" id="btnPlayNarration" class="btn-amber" onclick="playCurrentStoryNarration()">
+                🔊 粵語朗讀
+              </button>
+              <button type="button" class="btn-soft" onclick="stopSpeech()">⏹ 停止</button>
+            </div>
+
+            <div class="action-group">
+              <button type="button" class="btn-soft" id="btnPrevFrame" onclick="changeStoryFrame(-1)">◀ 上一鏡</button>
+              <button type="button" class="btn-primary" id="btnNextFrame" onclick="changeStoryFrame(1)">下一鏡 ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸ 第二幕（5'–14' 發展一）：神探五官放大鏡 -->
+    <section id="screen-act2" class="act-screen magnifier-screen">
+      <!-- 左半屏：黃香爸爸透明立繪 + 局部放大鏡 + 雙手特寫 + 描寫次序軌跡 -->
+      <div class="mag-left-panel">
+        <div class="mag-stage-header">
+          <span class="mag-title">🔎 神探五官放大鏡（點擊部位放大）</span>
+          <button type="button" class="btn-soft" style="padding:5px 14px;font-size:18px;" onclick="resetFatherZoom()">
+            🔄 返回全身
+          </button>
+        </div>
+
+        <div class="father-viewport">
+          <div id="fatherZoomLayer" class="father-zoom-layer">
+            <img src="./assets/char_father_full.png" alt="黃香爸爸全身立繪" class="father-full" />
+            <svg id="calloutLinesSvg" class="callout-lines-svg" viewBox="0 0 100 150" preserveAspectRatio="none"></svg>
+            <div id="fatherHotspots"></div>
+            <svg id="orderSvgOverlay" class="order-svg-overlay" viewBox="0 0 100 150" preserveAspectRatio="none"></svg>
+          </div>
+
+          <!-- 描寫次序說明橫幅（置於視口底部，絕不裁切！） -->
+          <div id="orderDemoBanner" class="order-demo-banner"></div>
+
+          <div id="lensRingOverlay" class="lens-ring-overlay">
+            <div class="lens-circle"></div>
+          </div>
+
+          <!-- 爸爸雙手特寫彈出畫卡（點「5. 雙手與特徵」時顯示） -->
+          <div id="handsCloseupCard" class="hands-closeup-card">
+            <img src="./assets/father_hands_closeup.jpg" alt="爸爸粗糙厚實、掌心長繭的雙手特寫" onclick="speakText('爸爸這雙大手粗糙厚實，掌心長滿厚厚的繭，彷彿兩把堅固又溫暖的蒲扇。')" />
+            <div class="hands-closeup-text">
+              <div style="font-weight:bold;color:#B8332A;font-size:21px;margin-bottom:4px;">🖐 爸爸雙手特寫（點擊聽旁白）</div>
+              日夜辛勤勞作，讓這雙大手<strong>雙手粗糙、粗糙厚實、掌心長繭</strong>，卻總是溫柔地牽著黃香！
+            </div>
+          </div>
+        </div>
+
+        <!-- 描寫次序動態演示條 -->
+        <div class="order-demo-bar">
+          <span style="font-weight:bold;font-size:19px;color:#1A2B44;">🧭 描寫次序演示：</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="order-mini-btn" data-demo="wholeToPart" onclick="showOrderDemo('wholeToPart')">先整體後局部</button>
+            <button type="button" class="order-mini-btn" data-demo="partToWhole" onclick="showOrderDemo('partToWhole')">先局部後整體</button>
+            <button type="button" class="order-mini-btn" data-demo="topToBottom" onclick="showOrderDemo('topToBottom')">先上而下</button>
+            <button type="button" class="order-mini-btn" onclick="clearOrderDemo()">清除箭頭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右半屏：五大部位＋美德神態分層詞庫與比喻句 -->
+      <div class="mag-right-panel">
+        <div id="partSelectorTabs" class="part-selector-tabs"></div>
+
+        <!-- 爸爸特寫詞（預設展開） -->
+        <div class="vocab-section-card">
+          <div class="vocab-section-title">
+            <span id="dadVocabHeading">🔴 爸爸特寫四字詞（點擊讀粵語並收藏）</span>
+            <button type="button" class="btn-soft" style="padding:4px 12px;font-size:17px;" onclick="readAllPartDadWords()">🔊 連讀本組詞語</button>
+          </div>
+          <div id="dadVocabGrid" class="idiom-chip-grid"></div>
+          <div id="vocabMeaningBox" class="vocab-meaning-box">
+            💡 點擊上方任一個四字詞，即可聽<strong>粵語讀音</strong>、查看簡明詞義，並自動收藏到《神探線索袋》！
+          </div>
+        </div>
+
+        <!-- 其他家人拓展詞（點擊展開） -->
+        <div class="vocab-section-card" style="border-color:#B5DEC8;background:#F9FEFB;">
+          <button type="button" id="btnToggleFamily" class="expand-family-btn" onclick="toggleFamilyVocab()">
+            ＋ 展開其他家人拓展詞（媽媽／老師／長輩適用）
+          </button>
+          <div id="familyExpandBody" class="family-expand-body">
+            <div id="familyVocabGrid" class="idiom-chip-grid"></div>
+            <div id="upgradeHintStrip" class="upgrade-hint-strip"></div>
+          </div>
+        </div>
+
+        <!-- 比喻句示範＋修辭拆解 -->
+        <div class="simile-showcase">
+          <div class="vocab-section-title" style="color:#8A5207;">
+            <span>✨ 生動比喻句示範</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-soft" style="padding:4px 12px;font-size:17px;" onclick="speakCurrentSimile()">🔊 粵語朗讀</button>
+              <button type="button" id="btnAnalyzeSimile" class="btn-amber" style="padding:4px 12px;font-size:17px;" onclick="toggleSimileAnalysis()">🔍 拆解比喻</button>
+            </div>
+          </div>
+          <div id="simileTextDisplay" class="simile-text"></div>
+          <div id="simileAnalysisNote" style="display:none;font-size:19px;color:#475061;"></div>
+        </div>
+
+        <!-- 工作冊同步任務提醒 -->
+        <div class="workbook-reminder">
+          <span>✍️ 課堂任務：請於《工作冊》為自己最喜歡的人勾選 4–6 個四字詞！</span>
+          <button type="button" class="btn-primary" style="padding:7px 16px;font-size:18px;" onclick="goAct('act3')">前往第三幕：AI 魔法師 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸ 第三幕（14'–23' 發展二）：AI 小作家魔法師（融合老師 HTML ＋ 離線三選一，無投票） -->
+    <section id="screen-act3" class="act-screen ai-screen">
+      <!-- 頂部切換列 + QR Code + 小組計時器 -->
+      <div class="ai-subnav">
+        <div class="ai-mode-tabs">
+          <button type="button" class="ai-tab-btn active" id="tabAiMagic" onclick="switchAiSubtab('magic')">
+            🪄 AI 小作家句子魔法卡（整合原版）
+          </button>
+          <button type="button" class="ai-tab-btn" id="tabAiOffline" onclick="switchAiSubtab('offline')">
+            ✨ 離線三選一課堂示範（零斷網／可自訂句子）
+          </button>
+        </div>
+
+        <div class="ai-right-utils">
+          <div class="timer-pill">
+            <span>⏱ <span id="timerDisplay">05:00</span></span>
+            <button type="button" onclick="startGroupTimer(3)">3分</button>
+            <button type="button" onclick="startGroupTimer(5)">5分</button>
+            <button type="button" onclick="togglePauseTimer()" id="btnTimerPause">開始</button>
+          </div>
+          <button type="button" class="btn-navy" style="padding:7px 15px;font-size:18px;" onclick="openModal('qrModal')">
+            📱 放大 QR Code
+          </button>
+        </div>
+      </div>
+
+      <!-- 分頁 A：完整融合老師的《AI 小作家句子魔法卡》 -->
+      <div id="pane-ai-magic" class="ai-pane active">
+        <div class="magic-workspace">
+          <!-- 左欄：選人物與外貌部位 -->
+          <div class="magic-col">
+            <span class="magic-ribbon">步驟 1：選好人物與想描寫的外貌部位</span>
+
+            <div class="magic-box">
+              <div class="magic-step-heading">① 我要寫哪一位人物？</div>
+              <div class="magic-char-row">
+                <button type="button" class="magic-char-card" data-mperson="媽媽" onclick="magicSelectPerson('媽媽', this)">
+                  <img src="./assets/magic_mom.png" alt="媽媽" />
+                  <span>媽媽</span>
+                </button>
+                <button type="button" class="magic-char-card" data-mperson="爸爸" onclick="magicSelectPerson('爸爸', this)">
+                  <img src="./assets/magic_dad.png" alt="爸爸" />
+                  <span>爸爸</span>
+                </button>
+                <button type="button" class="magic-char-card" data-mperson="小朋友" onclick="magicSelectPerson('小朋友', this)">
+                  <img src="./assets/magic_kid.png" alt="小朋友" />
+                  <span>小朋友</span>
+                </button>
+              </div>
+              <div class="magic-pill-row">
+                <button type="button" class="magic-pill" data-mperson-pill="老師" onclick="magicSelectPerson('老師', this)">老師</button>
+                <button type="button" class="magic-pill" data-mperson-pill="好朋友" onclick="magicSelectPerson('好朋友', this)">好朋友</button>
+                <button type="button" class="magic-pill" data-mperson-pill="爺爺" onclick="magicSelectPerson('爺爺', this)">爺爺</button>
+                <button type="button" class="magic-pill" data-mperson-pill="婆婆" onclick="magicSelectPerson('婆婆', this)">婆婆</button>
+                <input id="magicPersonInput" class="magic-inline-input" type="text" placeholder="或輸入其他人物…" oninput="magicOnCustomInput()" />
+              </div>
+            </div>
+
+            <div class="magic-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="magic-step-heading">② 我最想寫他的哪個外貌部位？</span>
+                <button type="button" class="btn-soft magic-mini-btn" onclick="magicResetSelections()">恢復空白＿＿＿</button>
+              </div>
+              <div class="magic-pill-row">
+                <button type="button" class="magic-pill" data-mpart="眼睛" onclick="magicSelectPart('眼睛', this)">眼睛</button>
+                <button type="button" class="magic-pill" data-mpart="頭髮" onclick="magicSelectPart('頭髮', this)">頭髮</button>
+                <button type="button" class="magic-pill" data-mpart="臉龐" onclick="magicSelectPart('臉龐', this)">臉龐</button>
+                <button type="button" class="magic-pill" data-mpart="鼻子" onclick="magicSelectPart('鼻子', this)">鼻子</button>
+                <button type="button" class="magic-pill" data-mpart="耳朵首飾" onclick="magicSelectPart('耳朵首飾', this)">耳朵首飾</button>
+                <button type="button" class="magic-pill" data-mpart="身材" onclick="magicSelectPart('身材', this)">身材</button>
+                <button type="button" class="magic-pill" data-mpart="雙手" onclick="magicSelectPart('雙手', this)">雙手</button>
+                <input id="magicPartInput" class="magic-inline-input" type="text" placeholder="或輸入其他部位…" oninput="magicOnCustomInput()" />
+              </div>
+              <div id="magicVocabHint" class="magic-vocab-hint">
+                💡 點選上方「部位」按鈕，即可查看對應詞語參考！
+              </div>
+            </div>
+          </div>
+
+          <!-- 右欄：提示詞複製 ＋ Gemini/Duck.ai 入口 ＋ 工作紙指引 -->
+          <div class="magic-col col-green">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="magic-ribbon green">步驟 2：複製提示詞並向 AI 提問</span>
+              <button type="button" class="btn-soft magic-mini-btn" onclick="speakText(magicGetPromptPlain())">🔊 粵語朗讀提示詞</button>
+            </div>
+
+            <div class="magic-prompt-row">
+              <div class="magic-prompt-box"><span id="magicPromptDisplay" aria-live="polite"></span></div>
+              <button type="button" class="magic-copy-btn" id="magicCopyBtn" onclick="magicCopyPrompt()">
+                <span id="magicCopyTitle">📋 複製</span>
+                <span id="magicCopySub" class="magic-copy-sub">一鍵複製提示詞</span>
+              </button>
+            </div>
+
+            <div id="magicStatusStrip" class="magic-status-strip">
+              👆 先按右方「複製」按鈕，再點下方連結把文字貼進對話框；如無網絡，可直接切到「離線三選一課堂示範」。
+            </div>
+
+            <div class="ai-launch-card">
+              <div class="ai-launch-heading">
+                👇 點選下方 AI 平台開啟對話框，貼上剛才複製的提示詞（Ctrl + V ／ 長按貼上）
+              </div>
+              <div class="ai-btn-pair">
+                <a class="gemini-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" onclick="magicCopyPrompt(true)">
+                  ✨ 前往 Gemini（gemini.google.com）
+                </a>
+                <a class="duck-link" href="https://duck.ai" target="_blank" rel="noopener noreferrer" onclick="magicCopyPrompt(true)">
+                  🦆 前往 Duck.ai（免登入可直接用）
+                </a>
+              </div>
+              <div class="ai-launch-note">
+                💡 若平板未登入 Google 帳號，可直接按右邊橘色「Duck.ai 免登入」進行提問；或點「離線三選一課堂示範」零斷網演示！
+              </div>
+            </div>
+
+            <div class="ws-bridge-box">
+              <strong style="color:#581C87;">步驟 3：回到《工作冊》第三部分／《外貌描寫課堂工作紙》第二頁完成書寫：</strong>
+              <ol style="margin:6px 0 0;padding-left:28px;">
+                <li>從 AI 寫出的 3 個句子中，選出寫得最好的一句並勾選（第 1／2／3 句）。</li>
+                <li>把選出的句子工整抄寫在橫線上，並把最喜歡的 4 個四字詞語收藏進存摺。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分頁 B：全離線三選一課堂示範（含老師自訂句子輸入，已取消投票功能） -->
+      <div id="pane-ai-offline" class="ai-pane">
+        <div class="offline-demo-wrap">
+          <div class="offline-controls">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label for="offlinePresetSelect" style="font-weight:bold;color:#1A2B44;">📚 選擇離線示範主題：</label>
+              <select id="offlinePresetSelect" class="offline-select" onchange="loadOfflineDemoPreset()"></select>
+              <button type="button" class="btn-amber" onclick="triggerOfflineMagicReveal()">✨ 施展離線 AI 魔法</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="btnToggleLensAll" class="btn-soft" onclick="toggleOfflinePerspective()">🔍 魔法透視鏡：開啟</button>
+              <button type="button" id="btnToggleCustomEdit" class="btn-navy" onclick="toggleCustomSentenceMode()">✏️ 老師自訂輸入句子</button>
+            </div>
+          </div>
+
+          <div id="offlinePromptPreview" style="background:#F0FDF4;border:2px solid #1F6E4A;border-radius:12px;padding:10px 16px;font-size:20px;color:#123B28;"></div>
+
+          <div id="threeSentenceGrid" class="three-sentence-grid"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;">
+            <span style="font-size:19px;color:#475061;">
+              💡 <strong>教學提示</strong>：點擊「📌 選入《尋人啟事》」，所選佳句會自動帶到第四幕的卷軸中串連成段！
+            </span>
+            <button type="button" class="btn-primary" onclick="goAct('act4')">前往第四幕：拼裝《尋人啟事》 ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸ 第四幕（23'–28' 發展三）：《尋人啟事》卷軸拼裝 & 課業第一頁對接圖譜 -->
+    <section id="screen-act4" class="act-screen notice-screen">
+      <!-- 左側：古風《尋人啟事》大卷軸 -->
+      <div class="scroll-column">
+        <div class="scroll-wooden-rod"></div>
+        <div class="scroll-inner">
+          <div class="notice-header">
+            <div class="notice-title-block">
+              <img src="./assets/avatar_father.png" alt="黃香爸爸畫像" />
+              <div>
+                <h2 class="notice-heading">尋人啟事</h2>
+                <div style="font-size:19px;color:#5C4018;">尋找：九歲黃香的爸爸（家住村東）</div>
+              </div>
+            </div>
+            <button type="button" class="btn-amber" onclick="readFullNoticeAloud()">🔊 粵語朗讀全文</button>
+          </div>
+
+          <!-- 三種描寫次序切換（即時重排句卡） -->
+          <div class="order-switcher-bar">
+            <span style="font-weight:bold;color:#4A3110;">🧭 切換描寫次序：</span>
+            <button type="button" class="order-pill active" data-order="wholeToPart" onclick="setWritingOrder('wholeToPart')">先整體後局部</button>
+            <button type="button" class="order-pill" data-order="topToBottom" onclick="setWritingOrder('topToBottom')">先上而下</button>
+            <button type="button" class="order-pill" data-order="partToWhole" onclick="setWritingOrder('partToWhole')">先局部後整體</button>
+          </div>
+          <div id="orderDescLine" style="font-size:19px;color:#1D5A8A;font-weight:bold;"></div>
+
+          <div id="noticeCardsList" class="notice-cards-list"></div>
+
+          <!-- 硃砂神探印章 -->
+          <div id="noticeSealStamp" class="seal-stamp-visual">
+            <span>尋人啟事</span>
+            <span>清晰生動</span>
+          </div>
+        </div>
+        <div class="scroll-footer-actions">
+          <span style="font-size:18px;color:#664920;">💡 按次序整理句子，段落立刻有條理！</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-navy" style="padding:8px 16px;font-size:19px;" onclick="goAct('actShowcase')">
+              🌟 前往⑤ 佳作賞析 ▶
+            </button>
+            <button type="button" class="btn-primary" style="padding:8px 18px;font-size:19px;" onclick="stampAndPostNotice()">
+              💮 蓋上神探印章・張貼《尋人啟事》！
+            </button>
+          </div>
+        </div>
+        <div class="scroll-wooden-rod"></div>
+      </div>
+
+      <!-- 右側：對接《寫作課業（四）》第一頁五大欄位圖譜 -->
+      <div class="workbook-map-column">
+        <div class="map-column-title">📋 對接《寫作課業（四）》第一頁五大欄位</div>
+        <div id="workbookFieldGrid" class="field-grid"></div>
+
+        <div class="check-standards">
+          <div style="font-weight:bold;color:#78350F;margin-bottom:4px;">⭐ 小神探朗讀檢核三秘笈：</div>
+          <div>✅ <strong>有好詞</strong>：善用人物外貌四字詞語</div>
+          <div>✅ <strong>有比喻</strong>：用「像／好像／彷彿」寫出畫面感</div>
+          <div>✅ <strong>有次序</strong>：按「先整體後局部」或「先上而下」組織</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸ 第五幕：教師範例與學生佳作賞析（簡報第 9–14 頁完整融入） -->
+    <section id="screen-actShowcase" class="act-screen showcase-screen">
+      <div class="showcase-subnav">
+        <div id="showcaseTabs" class="showcase-tabs"></div>
+        <button type="button" class="btn-primary" style="padding:8px 18px;font-size:19px;" onclick="goAct('act5')">
+          🏡 前往⑥ 團圓結語 ▶
+        </button>
+      </div>
+
+      <div id="showcaseStage" class="showcase-stage"></div>
+    </section>
+
+    <!-- ▸ 第六幕（28'–30' 總結）：雪夜重逢・家和萬事興 -->
+    <section id="screen-act5" class="act-screen ending-screen">
+      <div id="endingBg" class="ending-bg" style="background-image:url('./assets/bg_09_reunion.jpg');"></div>
+      <div id="endingGlowLayer" class="story-glow-layer"></div>
+      <div id="endingVignette" class="ending-vignette reunion-mode"></div>
+
+      <!-- 終幕鏡 1：雪夜重逢 -->
+      <div id="endingReunionView" class="ending-reunion-layout">
+        <div class="story-dialogue-dock">
+          <div class="speaker-portrait-wrap">
+            <div style="display:flex;gap:8px;">
+              <div class="speaker-avatar-ring">
+                <img src="./assets/avatar_huangxiang.png" alt="黃香" />
+              </div>
+              <div class="speaker-avatar-ring">
+                <img src="./assets/avatar_father.png" alt="黃香爸爸" />
+              </div>
+            </div>
+            <span class="speaker-name-tag">父子重逢</span>
+          </div>
+          <div class="dialogue-body">
+            <div class="scene-title-badge">🎊 終幕一：雪夜重逢・爸爸平安回家！</div>
+            <div class="dialogue-text">
+              《尋人啟事》剛剛貼出，熱心的街坊憑著小神探們<strong>清楚具體</strong>的外貌描寫，很快便在雪夜裡認出黃香爸爸並送他平安回家！<br />
+              <strong style="color:#B8332A;">黃香爸爸</strong>：「香兒，爸爸回來了！多謝各位聰明又熱心的小神探幫忙！」
+            </div>
+            <div class="dialogue-actions">
+              <button type="button" class="btn-amber" onclick="speakText('尋人啟事剛剛貼出，熱心的街坊憑著小神探們清楚具體的外貌描寫，很快便在雪夜裡認出黃香爸爸並送他平安回家！黃香爸爸說：香兒，爸爸回來了！多謝各位聰明又熱心的小神探幫忙！')">
+                🔊 粵語朗讀結局
+              </button>
+              <button type="button" class="btn-primary" onclick="showFamilyEnding()">
+                🏡 進入團圓全家福與課後任務 ▶
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 終幕鏡 2：團圓全家福與課後總結 -->
+      <div id="endingFamilyView" class="ending-summary-panel" style="display:none;">
+        <h2 class="ending-title">家和萬事興・團結友愛</h2>
+
+        <div class="ending-card">
+          <h3>🌟 本課寫作三大秘笈</h3>
+          <div>① <strong>累積好詞</strong>：按身形、頭髮、臉孔、五官、雙手選用四字詞。</div>
+          <div>② <strong>巧用比喻</strong>：善用 AI 小作家句子魔法卡，三選一挑出最生動的比喻句。</div>
+          <div>③ <strong>描寫次序</strong>：先整體後局部、先局部後整體、或先上而下組織成段。</div>
+        </div>
+
+        <div class="ending-card" style="border-color:#2B5B84;background:#F4FAFF;">
+          <h3 style="color:#1D5A8A;">💙 中華傳統美德呼應（價值教育 2b）</h3>
+          <div>從《黃香溫席》的孝親故事出發，學習用心觀察我們的家人和身邊最親近的人，在日常點滴中體會家人的關愛，培養珍惜親情與團結友愛的精神。</div>
+        </div>
+
+        <div class="ending-card" style="border-color:#1F6E4A;background:#F2FBF6;">
+          <h3 style="color:#155136;">📝 課後自主任務</h3>
+          <div>1. 在《工作冊／工作紙》的「好詞佳句收藏存摺」寫下本單元最喜歡的 <strong>4 個四字詞語</strong>。</div>
+          <div>2. 憑工作冊詞彙與句子，自主完成<strong>《寫作課業（四）》第一頁</strong>並妥善收藏工作冊。</div>
+        </div>
+
+        <div class="ending-actions-row">
+          <button type="button" class="btn-amber" onclick="openSummaryModal()">🏆 本班學習成果</button>
+          <button type="button" class="btn-soft" onclick="showReunionEnding()">◀ 雪夜重逢</button>
+          <button type="button" class="btn-navy" onclick="goAct('cover')">🏮 回到封面</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       常駐左下角：班級檔案盒（多班獨立進度）
+       ====================================================================== -->
+  <div class="floating-bottom-left">
+    <button type="button" class="class-box-btn" onclick="openModal('classModal')">
+      🏫 班級：<span id="currentClassBadge">3A 班</span> ▾
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       常駐右下角：粵語語音控制台 ＋ 神探線索袋
+       ====================================================================== -->
+  <div class="floating-bottom-right">
+    <div class="tts-bar-mini" title="粵語朗讀設定">
+      <span>🔊</span>
+      <button type="button" id="btnLangYue" class="tts-mini-btn active" onclick="setTtsLang('zh-HK')">粵語</button>
+      <button type="button" id="btnLangMandarin" class="tts-mini-btn" onclick="setTtsLang('zh-CN')">普通話</button>
+      <button type="button" id="btnSpeedToggle" class="tts-mini-btn" onclick="toggleTtsRate()">慢速 0.85x</button>
+    </div>
+
+    <button type="button" id="clueBagBtn" class="clue-bag-btn" onclick="openClueBagModal()">
+      🎒 神探線索袋
+      <span id="clueCountBadge" class="clue-count-badge">0</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       彈窗 1：班級切換與管理
+       ====================================================================== -->
+  <div id="classModal" class="modal-backdrop" onclick="backdropClose(event, 'classModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏫 班級檔案盒（各班進度獨立保存）</h2>
+        <button type="button" class="modal-close" onclick="closeModal('classModal')">✕</button>
+      </div>
+      <div style="font-size:20px;color:#475061;">
+        點選班級立即切換；各班收集的四字詞、AI 最佳句與《尋人啟事》進度均自動保存在本機瀏覽器中。
+      </div>
+      <div id="classListGrid" class="class-list-grid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1.5px solid #DFCBA7;padding-top:12px;">
+        <input id="newClassNameInput" class="magic-inline-input" type="text" placeholder="輸入新班級名稱（如 3D 班）…" />
+        <button type="button" class="btn-navy" onclick="addNewClass()">＋ 新增班級</button>
+        <button type="button" class="btn-soft" style="color:#B8332A;border-color:#D99A94;" onclick="resetCurrentClassProgress()">🗑 重置本班進度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       彈窗 2：神探線索袋（本班已收集外貌紅詞 ＋ 美德藍詞）
+       ====================================================================== -->
+  <div id="clueBagModal" class="modal-backdrop" onclick="backdropClose(event, 'clueBagModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎒 <span id="bagClassTitle">3A 班</span>・神探線索詞庫</h2>
+        <button type="button" class="modal-close" onclick="closeModal('clueBagModal')">✕</button>
+      </div>
+      <div style="font-size:19px;color:#554834;">💡 點擊任一詞語卡片即可再次播放粵語發音！</div>
+
+      <div class="vocab-section-card">
+        <div class="vocab-section-title" style="color:#B8332A;">
+          <span>🔴 已收集外貌描寫四字詞（<span id="bagLookCount">0</span> 個）</span>
+        </div>
+        <div id="bagLookGrid" class="idiom-chip-grid"></div>
+      </div>
+
+      <div class="vocab-section-card" style="background:#F5FAFF;border-color:#B7D6EE;">
+        <div class="vocab-section-title" style="color:#1D5A8A;">
+          <span>🔵 已收集美德與神態詞（<span id="bagVirtueCount">0</span> 個）</span>
+        </div>
+        <div id="bagVirtueGrid" class="idiom-chip-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       彈窗 3：AI 句子魔法卡 QR Code 大圖（支援老師本機替換圖片）
+       ====================================================================== -->
+  <div id="qrModal" class="modal-backdrop" onclick="backdropClose(event, 'qrModal')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-header">
+        <h2>📱 掃碼開啟《AI 小作家句子魔法卡》</h2>
+        <button type="button" class="modal-close" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <img id="qrCodePreviewImg" src="./assets/qrcode_ai_card.png" alt="AI 句子魔法卡 QR Code" class="qr-modal-img" />
+      <div style="font-size:21px;font-weight:bold;color:#1E4E8C;">
+        請二人小組用平板掃描二維碼，開啟《AI 小作家句子魔法卡》！
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:6px;">
+        <label class="btn-soft" style="cursor:pointer;">
+          🖼 更換自訂 QR Code 圖片
+          <input type="file" accept="image/*" style="display:none;" onchange="replaceQrImage(event)" />
+        </label>
+        <button type="button" class="btn-soft" onclick="restoreDefaultQr()">↩ 恢復原工作紙 QR Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       彈窗 4：本班學習成果總結卡
+       ====================================================================== -->
+  <div id="summaryModal" class="modal-backdrop" onclick="backdropClose(event, 'summaryModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏆 本班神探學習成果總結</h2>
+        <button type="button" class="modal-close" onclick="closeModal('summaryModal')">✕</button>
+      </div>
+      <div id="summaryModalBody" style="display:flex;flex-direction:column;gap:12px;font-size:21px;"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       彈窗 5：佳作與教師示範大圖檢視燈箱（點擊圖片全屏放大）
+       ====================================================================== -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="backdropClose(event, 'lightboxModal')">
+    <div class="modal-card" style="width:min(1060px, 96vw);max-height:92vh;text-align:center;">
+      <div class="modal-header">
+        <h2 id="lightboxTitle">作品大圖檢視</h2>
+        <button type="button" class="modal-close" onclick="closeModal('lightboxModal')">✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="作品大圖" style="max-width:100%;max-height:74vh;object-fit:contain;border-radius:12px;border:2px solid #D5B278;background:#FFF;" />
+    </div>
+  </div>
+
+  <script src="./data.js?v=20261231"></script>
+  <script src="./app.js?v=20261231"></script>
+</body>
+</html>
