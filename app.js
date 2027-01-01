@@ -392,23 +392,22 @@ function startCardAnim(box) {
   frame();
 }
 
-document.querySelectorAll(".card-media-interactive").forEach((box) => {
-  const toggle = () => {
-    if (box.classList.contains("is-playing")) {
-      stopCardAnim(box);
-    } else {
-      // Stop others so attention focuses cleanly on the clicked card
-      document.querySelectorAll(".card-media-interactive.is-playing").forEach((other) => {
-        if (other !== box) stopCardAnim(other);
-      });
-      startCardAnim(box);
-    }
-  };
-  box.addEventListener("click", toggle);
-  box.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggle();
-    }
+// Auto-start all 3 card animations immediately on load (no click required)
+function initAllCardAnims() {
+  document.querySelectorAll(".card-media-interactive").forEach((box) => {
+    stopCardAnim(box);
+    startCardAnim(box);
   });
+}
+
+if (document.readyState === "complete") {
+  initAllCardAnims();
+} else {
+  window.addEventListener("load", initAllCardAnims);
+}
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(initAllCardAnims, 220);
 });
