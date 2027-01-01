@@ -14,6 +14,16 @@ const translations = {
     p1_t: "雙語探究與國際課程實踐",
     p1_m: "港大對外漢語教學碩士 · IBDP & IBMYP 證書",
     p1_d: "持有普通話水平測試二級甲等及小學中國語文專科教育證書，擅長在多元文化國際課室中，以情境與探究任務引導學生建立語感、閱讀深度與寫作表達。",
+    play_hint: "▶ 點擊播放主題動畫",
+    a1_seal: "語文",
+    a1_title: "語通中西 · 探究啟思",
+    a1_sub: "IBDP & IBMYP 雙語教學實踐",
+    a2_seal: "數理",
+    a2_title: "數理乾坤 · 邏輯致遠",
+    a2_sub: "數學雙學位與奧數貳級教練",
+    a3_seal: "美育",
+    a3_title: "琴韻育人 · 有教無類",
+    a3_sub: "EDB 融合教育支援 · 琵琶八級",
     p2_t: "數理思維與奧數啟迪",
     p2_m: "數學雙學位 · 中國奧林匹克數學貳級教練員",
     p2_d: "具備香港教育大學數學教育學士（二級甲等榮譽）與香港城市大學／巴黎第九大學數學理學碩士背景，重視數理概念建構、解難遷移與高階邏輯訓練。",
@@ -82,6 +92,16 @@ const translations = {
     p1_t: "Bilingual IB & TCSL Pedagogy",
     p1_m: "HKU MTCSL · IBDP & IBMYP Certificate",
     p1_d: "Holder of Putonghua PSC Grade 2A and Primary Chinese Subject Knowledge certification, guiding multicultural learners toward confident literacy and expression.",
+    play_hint: "▶ Play Theme Animation",
+    a1_seal: "IB",
+    a1_title: "Bilingual Inquiry & Literacy",
+    a1_sub: "HKU MTCSL · IBDP & IBMYP",
+    a2_seal: "MATH",
+    a2_title: "Logic & Mathematical Harmony",
+    a2_sub: "Dual Math Degrees · Olympiad Coach",
+    a3_seal: "ARTS",
+    a3_title: "Inclusive Care & Pipa Elegance",
+    a3_sub: "EDB SEN Support · Pipa Grade 8",
     p2_t: "Mathematical Reasoning & Olympiad",
     p2_m: "Dual Math Degrees · China Math Olympiad Level 2 Coach",
     p2_d: "BEd in Mathematics (EdUHK, 2nd-Class Upper Honours) and MSc in Mathematics (CityU / Université Paris-Dauphine), focused on conceptual clarity and problem-solving.",
@@ -172,3 +192,223 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// ============================================================================
+// Interactive Theme Animations on Click (FE-010 Scroll, FE-070 Geometry, FE-071 Pipa)
+// ============================================================================
+const activeLoops = new WeakMap();
+
+function stopCardAnim(box) {
+  const rafId = activeLoops.get(box);
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    activeLoops.delete(box);
+  }
+  box.classList.remove("is-playing");
+  const canvas = box.querySelector(".fx-canvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function startCardAnim(box) {
+  const type = box.getAttribute("data-anim");
+  const canvas = box.querySelector(".fx-canvas");
+  if (!canvas) return;
+
+  const rect = box.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const W = rect.width;
+  const H = rect.height;
+
+  box.classList.add("is-playing");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  let t = 0;
+  const particles = [];
+
+  if (type === "scroll") {
+    const chars = ["探", "究", "文", "韻", "思", "語", "道", "智"];
+    for (let i = 0; i < 22; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: H * (0.25 + Math.random() * 0.7),
+        vx: 0.35 + Math.random() * 0.55,
+        vy: -0.25 - Math.random() * 0.4,
+        size: i < 8 ? 14 + Math.random() * 7 : 2 + Math.random() * 3,
+        char: i < 8 ? chars[i] : null,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  } else if (type === "geometry") {
+    const syms = ["π", "∑", "△", "∞", "φ", "√"];
+    for (let i = 0; i < 18; i++) {
+      particles.push({
+        x: W * (0.1 + Math.random() * 0.8),
+        y: H * (0.12 + Math.random() * 0.65),
+        r: 1.5 + Math.random() * 2.2,
+        sym: i < 6 ? syms[i] : null,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  } else if (type === "pipa") {
+    const notes = ["宮", "商", "角", "徵", "羽", "♪", "♫"];
+    for (let i = 0; i < 24; i++) {
+      particles.push({
+        x: W * (0.45 + Math.random() * 0.4),
+        y: H * (0.2 + Math.random() * 0.7),
+        vx: -0.5 - Math.random() * 0.6,
+        vy: -0.35 - Math.random() * 0.45,
+        note: i < 7 ? notes[i] : null,
+        petal: i >= 7 && i < 16,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.04,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function frame() {
+    t += 0.02;
+    ctx.clearRect(0, 0, W, H);
+
+    if (type === "scroll") {
+      // Golden water ripples
+      for (let k = 0; k < 3; k++) {
+        const prog = (t * 0.35 + k * 0.33) % 1;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.5, H * 0.82, W * 0.42 * prog, H * 0.14 * prog, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(224, 191, 123, ${(1 - prog) * 0.65})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy + Math.sin(t * 2 + p.phase) * 0.25;
+        if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 10;
+        const alpha = 0.45 + 0.45 * Math.sin(t * 2.2 + p.phase);
+        if (p.char) {
+          ctx.font = `700 ${p.size}px "DFKai-SB", "BiauKai", "標楷體", "LXGW WenKai TC", serif`;
+          ctx.fillStyle = `rgba(246, 226, 175, ${alpha})`;
+          ctx.fillText(p.char, p.x, p.y);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 203, 134, ${alpha})`;
+          ctx.fill();
+        }
+      });
+    } else if (type === "geometry") {
+      const cx = W * 0.5;
+      const cy = H * 0.54;
+      // Rotating golden-ratio compass arcs
+      for (let rIdx = 1; rIdx <= 3; rIdx++) {
+        const rad = Math.min(W, H) * (0.16 * rIdx);
+        ctx.beginPath();
+        const start = t * (rIdx % 2 === 0 ? -0.6 : 0.5) + rIdx;
+        ctx.arc(cx, cy, rad, start, start + Math.PI * 1.35);
+        ctx.strokeStyle = `rgba(242, 217, 158, ${0.58 - rIdx * 0.12})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+      // Constellation lines & twinkling math symbols
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const p = particles[i];
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = "rgba(242, 217, 158, 0.3)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      particles.forEach((p) => {
+        const glow = 0.45 + 0.55 * Math.sin(t * 2.6 + p.phase);
+        if (p.sym) {
+          ctx.font = `700 16px "Times New Roman", "DFKai-SB", "標楷體", serif`;
+          ctx.fillStyle = `rgba(255, 244, 214, ${glow})`;
+          ctx.fillText(p.sym, p.x, p.y + Math.sin(t + p.phase) * 4);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 245, 219, ${glow})`;
+          ctx.fill();
+        }
+      });
+    } else if (type === "pipa") {
+      // Plucked Pipa acoustic golden rings
+      for (let k = 0; k < 3; k++) {
+        const prog = (t * 0.42 + k * 0.33) % 1;
+        ctx.beginPath();
+        ctx.arc(W * 0.58, H * 0.56, Math.min(W, H) * 0.55 * prog, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(240, 210, 140, ${(1 - prog) * 0.72})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy + Math.sin(t * 2 + p.phase) * 0.2;
+        p.rot += p.vrot;
+        if (p.x < -20 || p.y < -20) {
+          p.x = W * (0.48 + Math.random() * 0.35);
+          p.y = H * (0.55 + Math.random() * 0.35);
+        }
+        const alpha = 0.5 + 0.45 * Math.sin(t * 2.4 + p.phase);
+        if (p.note) {
+          ctx.font = `700 16px "DFKai-SB", "BiauKai", "標楷體", "LXGW WenKai TC", serif`;
+          ctx.fillStyle = `rgba(255, 242, 200, ${alpha})`;
+          ctx.fillText(p.note, p.x, p.y);
+        } else if (p.petal) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 6, 3.2, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(252, 204, 212, ${alpha * 0.85})`;
+          ctx.fill();
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 210, 140, ${alpha})`;
+          ctx.fill();
+        }
+      });
+    }
+
+    const nextId = requestAnimationFrame(frame);
+    activeLoops.set(box, nextId);
+  }
+
+  frame();
+}
+
+document.querySelectorAll(".card-media-interactive").forEach((box) => {
+  const toggle = () => {
+    if (box.classList.contains("is-playing")) {
+      stopCardAnim(box);
+    } else {
+      // Stop others so attention focuses cleanly on the clicked card
+      document.querySelectorAll(".card-media-interactive.is-playing").forEach((other) => {
+        if (other !== box) stopCardAnim(other);
+      });
+      startCardAnim(box);
+    }
+  };
+  box.addEventListener("click", toggle);
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});

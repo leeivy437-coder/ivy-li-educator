@@ -13,13 +13,13 @@
   --shadow-card: 0 10px 30px rgba(20, 40, 60, 0.06);
   --shadow-card-hover: 0 18px 42px rgba(20, 40, 60, 0.11);
 
-  --font-serif: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Times New Roman", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "LXGW WenKai TC", serif;
+  --font-sans: "Times New Roman", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "LXGW WenKai TC", serif;
 
   /* 3-size body discipline */
-  --text-heading: clamp(1.45rem, 2.2vw, 1.85rem);
-  --text-body: 0.96875rem;
-  --text-sm: 0.85rem;
+  --text-heading: clamp(1.5rem, 2.3vw, 1.95rem);
+  --text-body: 1.03rem;
+  --text-sm: 0.9rem;
 
   --radius-sm: 8px;
   --radius-lg: 16px;
@@ -218,10 +218,11 @@ a {
 .hero-title {
   margin: 0 0 16px;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-size: clamp(1.75rem, 2.85vw, 2.45rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.26;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
   color: #ffffff;
 }
 
@@ -340,6 +341,113 @@ a {
 .card-art:hover .card-media img,
 .card-work:hover .card-media img {
   transform: scale(1.04);
+}
+
+/* Interactive Theme Animation Stage inside Art Cards */
+.card-media-interactive {
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-media-interactive:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.card-media-interactive.is-playing img {
+  transform: scale(1.07);
+  filter: brightness(0.76) saturate(1.12);
+  transition: transform 900ms var(--ease-out), filter 420ms var(--ease-out);
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.card-media-interactive.is-playing .fx-canvas {
+  opacity: 1;
+}
+
+.anim-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 420ms var(--ease-out), transform 460ms var(--ease-out);
+  background: radial-gradient(circle at center, rgba(16, 30, 44, 0.56) 0%, rgba(16, 30, 44, 0.2) 72%, transparent 100%);
+}
+
+.card-media-interactive.is-playing .anim-caption {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.anim-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background-color: var(--cinnabar);
+  color: #fffaf0;
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.anim-caption strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fffdf7;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  margin-bottom: 4px;
+}
+
+.anim-sub {
+  font-size: var(--text-sm);
+  color: var(--gold-light);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+.play-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background-color: rgba(18, 38, 56, 0.78);
+  backdrop-filter: blur(6px);
+  color: #fffdf7;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: opacity 220ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.card-media-interactive:hover .play-hint {
+  background-color: rgba(32, 75, 66, 0.92);
+}
+
+.card-media-interactive.is-playing .play-hint {
+  opacity: 0;
 }
 
 .card-body {
