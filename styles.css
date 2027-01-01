@@ -189,6 +189,43 @@ a {
   color: var(--celadon);
 }
 
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.visit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(180, 132, 54, 0.38);
+  background-color: rgba(255, 253, 248, 0.92);
+  color: var(--celadon);
+  font-size: 0.98rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.visit-icon {
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.visit-label {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.visit-count {
+  color: var(--celadon);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .lang-switch {
   display: inline-flex;
   border: 1.5px solid rgba(180, 132, 54, 0.42);
@@ -870,6 +907,14 @@ a {
 @media (max-width: 640px) {
   .site-nav {
     display: none;
+  }
+
+  .visit-label {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 8px;
   }
 
   .compact-list li {

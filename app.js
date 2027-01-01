@@ -5,6 +5,7 @@ const translations = {
     nav_works: "互動作品",
     nav_credentials: "履歷與資格",
     nav_contact: "聯絡方式",
+    visit_label: "瀏覽人次",
     hero_eyebrow: "香港註冊教師 · 中文、普通話及數學科",
     hero_title: "以探究啟迪思維，以雙語連結世界",
     hero_subtitle:
@@ -90,6 +91,7 @@ const translations = {
     nav_works: "互动作品",
     nav_credentials: "履历与资格",
     nav_contact: "联络方式",
+    visit_label: "浏览人次",
     hero_eyebrow: "香港注册教师 · 中文、普通话及数学科",
     hero_title: "以探究启迪思维，以双语连结世界",
     hero_subtitle:
@@ -175,6 +177,7 @@ const translations = {
     nav_works: "Interactive Works",
     nav_credentials: "Credentials",
     nav_contact: "Contact",
+    visit_label: "Views",
     hero_eyebrow: "HK Registered Teacher · Chinese, Putonghua & Mathematics",
     hero_title: "Inspiring Inquiry Across Chinese & Mathematics",
     hero_subtitle:
@@ -519,3 +522,49 @@ window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(initAllCardAnims, 220);
 });
+
+// ============================================================================
+// Visitor Counter (Global count via Abacus API + graceful localStorage fallback)
+// ============================================================================
+(function initVisitCounter() {
+  const el = document.getElementById("visitCount");
+  if (!el) return;
+
+  const storageKey = "ivy_li_educator_visits_v1";
+  const formatNum = (n) => Number(n).toLocaleString("en-US");
+
+  const fallbackLocal = () => {
+    try {
+      const prev = parseInt(localStorage.getItem(storageKey) || "0", 10);
+      const next = (Number.isFinite(prev) ? prev : 0) + 1;
+      localStorage.setItem(storageKey, String(next));
+      el.textContent = formatNum(next);
+    } catch {
+      el.textContent = "1";
+    }
+  };
+
+  if (location.protocol === "file:") {
+    fallbackLocal();
+    return;
+  }
+
+  fetch("https://abacus.jasoncameron.dev/hit/leeivy437-ivy-li-educator/visits", {
+    method: "GET",
+    cache: "no-store",
+  })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+    .then((data) => {
+      if (data && typeof data.value === "number") {
+        el.textContent = formatNum(data.value);
+        try {
+          localStorage.setItem(storageKey, String(data.value));
+        } catch {}
+      } else {
+        fallbackLocal();
+      }
+    })
+    .catch(() => {
+      fallbackLocal();
+    });
+})();

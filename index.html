@@ -29,10 +29,21 @@
         <a href="#contact" data-i18n="nav_contact">聯絡方式</a>
       </nav>
 
-      <div class="lang-switch" role="radiogroup" aria-label="Language Switch">
-        <button type="button" class="lang-opt is-active" data-lang="zh" aria-checked="true" role="radio">繁中</button>
-        <button type="button" class="lang-opt" data-lang="zh-Hans" aria-checked="false" role="radio">简中</button>
-        <button type="button" class="lang-opt" data-lang="en" aria-checked="false" role="radio">EN</button>
+      <div class="header-controls">
+        <div class="visit-badge" aria-live="polite" title="Total Visits">
+          <svg class="visit-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="visit-label" data-i18n="visit_label">瀏覽人次</span>
+          <strong class="visit-count" id="visitCount">—</strong>
+        </div>
+
+        <div class="lang-switch" role="radiogroup" aria-label="Language Switch">
+          <button type="button" class="lang-opt is-active" data-lang="zh" aria-checked="true" role="radio">繁中</button>
+          <button type="button" class="lang-opt" data-lang="zh-Hans" aria-checked="false" role="radio">简中</button>
+          <button type="button" class="lang-opt" data-lang="en" aria-checked="false" role="radio">EN</button>
+        </div>
       </div>
     </div>
   </header>
