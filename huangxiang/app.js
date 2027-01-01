@@ -594,9 +594,10 @@
     act1El.classList.add("layout-" + (frame.layout || "bottom"));
 
     const bgLayer = document.getElementById("storyBgLayer");
+    const bgSrc = frame.bg + (frame.bg.includes("?") ? "&v=2" : "?v=2");
     bgLayer.classList.remove("bg-fade-pulse");
     void bgLayer.offsetWidth;
-    bgLayer.style.backgroundImage = `url('${frame.bg}')`;
+    bgLayer.style.backgroundImage = `url("${bgSrc}")`;
     bgLayer.classList.add("bg-fade-pulse");
     bgLayer.dataset.alt = "0";
     document.getElementById("storyAvatar").src = frame.avatar;
@@ -1854,7 +1855,29 @@
     resetCurrentClassProgress
   });
 
+  // 預載全部場次背景圖（確保線上切換即時呈現不黑屏）
+  function preloadAllSceneBgs() {
+    const urls = new Set([
+      "./assets/bg_06_snow_out.jpg?v=2",
+      "./assets/bg_09_reunion.jpg?v=2",
+      "./assets/bg_10_family.jpg?v=2"
+    ]);
+    if (window.LESSON_DATA && Array.isArray(window.LESSON_DATA.storyFrames)) {
+      window.LESSON_DATA.storyFrames.forEach((f) => {
+        if (f.bg) urls.add(f.bg + (f.bg.includes("?") ? "&v=2" : "?v=2"));
+        if (f.easterEgg && f.easterEgg.altBg) {
+          urls.add(f.easterEgg.altBg + (f.easterEgg.altBg.includes("?") ? "&v=2" : "?v=2"));
+        }
+      });
+    }
+    urls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }
+
   // 啟動初始化
+  preloadAllSceneBgs();
   applyAppearanceSettings();
   initOfflineSelect();
   document.getElementById("currentClassBadge").textContent = store.activeClass;

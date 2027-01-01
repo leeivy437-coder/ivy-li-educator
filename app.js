@@ -1,20 +1,27 @@
 const translations = {
   zh: {
+    page_title: "李竹 Ivy Li Zhu — 中文與數學科教育工作者 | 新國風雅集畫廊",
     nav_pillars: "教學專長",
     nav_works: "互動作品",
     nav_credentials: "履歷與資格",
     nav_contact: "聯絡方式",
+    hero_eyebrow: "香港註冊教師 · 中文、普通話及數學科",
     hero_title: "以探究啟迪思維，以雙語連結世界",
     hero_subtitle:
       "李竹（Ivy Li Zhu）｜香港教育局註冊教師（已通過《基本法》測試），深耕香港中文、普通話及數學教育十三載，曾任名校中文及普通話科科主席。兼具語文與數學雙碩士學歷、IBDP／IBMYP 教學證書、融合教育培訓及琵琶八級中樂專長。",
+    hl_1: "13 年香港教學",
+    hl_2: "港大＋城大雙碩士",
+    hl_3: "IBDP & IBMYP 證書",
+    hl_4: "琵琶八級 · EDB SEN",
     hero_cta: "體驗原創中文互動作品",
+    hero_cta_2: "面試與教學交流",
+    qr_badge: "名師雅集 · 掃碼直達",
     qr_card_title: "掃碼隨時瀏覽教學作品集",
     pillars_heading: "教學理念與核心專長",
     pillars_sub: "以學生探究為核心，融匯國際雙語課程、數理邏輯啟迪與東方美育涵養。",
     p1_t: "雙語探究與國際課程實踐",
     p1_m: "港大對外漢語教學碩士 · IBDP & IBMYP 證書",
     p1_d: "持有普通話水平測試二級甲等及小學中國語文專科教育證書，擅長在多元文化國際課室中，以情境與探究任務引導學生建立語感、閱讀深度與寫作表達。",
-    play_hint: "▶ 點擊播放主題動畫",
     a1_seal: "語文",
     a1_title: "語通中西 · 探究啟思",
     a1_sub: "IBDP & IBMYP 雙語教學實踐",
@@ -77,22 +84,114 @@ const translations = {
     c_web_l: "網站",
     footer_copy: "© 2026 李竹（Ivy Li Zhu）· 香港註冊教師個人教學網站",
   },
+  "zh-Hans": {
+    page_title: "李竹 Ivy Li Zhu — 中文与数学科教育工作者 | 新国风雅集画廊",
+    nav_pillars: "教学专长",
+    nav_works: "互动作品",
+    nav_credentials: "履历与资格",
+    nav_contact: "联络方式",
+    hero_eyebrow: "香港注册教师 · 中文、普通话及数学科",
+    hero_title: "以探究启迪思维，以双语连结世界",
+    hero_subtitle:
+      "李竹（Ivy Li Zhu）｜香港教育局注册教师（已通过《基本法》测试），深耕香港中文、普通话及数学教育十三载，曾任名校中文及普通话科科主席。兼具语文与数学双硕士学历、IBDP／IBMYP 教学证书、融合教育培训及琵琶八级民乐专长。",
+    hl_1: "13 年香港教学",
+    hl_2: "港大＋城大双硕士",
+    hl_3: "IBDP & IBMYP 证书",
+    hl_4: "琵琶八级 · EDB SEN",
+    hero_cta: "体验原创中文互动作品",
+    hero_cta_2: "面试与教学交流",
+    qr_badge: "名师雅集 · 扫码直达",
+    qr_card_title: "扫码随时浏览教学作品集",
+    pillars_heading: "教学理念与核心专长",
+    pillars_sub: "以学生探究为核心，融汇国际双语课程、数理逻辑启迪与东方美育涵养。",
+    p1_t: "双语探究与国际课程实践",
+    p1_m: "港大对外汉语教学硕士 · IBDP & IBMYP 证书",
+    p1_d: "持有普通话水平测试二级甲等及小学中国语文专科教育证书，擅长在多元文化国际课堂中，以情境与探究任务引导学生建立语感、阅读深度与写作表达。",
+    a1_seal: "语文",
+    a1_title: "语通中西 · 探究启思",
+    a1_sub: "IBDP & IBMYP 双语教学实践",
+    a2_seal: "数理",
+    a2_title: "数理乾坤 · 逻辑致远",
+    a2_sub: "数学双学位与奥数二级教练",
+    a3_seal: "美育",
+    a3_title: "琴韵育人 · 有教无类",
+    a3_sub: "EDB 融合教育支持 · 琵琶八级",
+    p2_t: "数理思维与奥数启迪",
+    p2_m: "数学双学位 · 中国奥林匹克数学二级教练员",
+    p2_d: "具备香港教育大学数学教育学士（二级甲等荣誉）与香港城市大学／巴黎第九大学数学理学硕士背景，重视数理概念建构、解题迁移与高阶逻辑训练。",
+    p3_t: "融合支持与中华美育涵养",
+    p3_m: "EDB 融合教育基础课程 · 琵琶八级证书",
+    p3_d: "完成香港教育局“照顾不同学习需要”基础课程，实践差异化分层支持；并获中国民族管弦乐学会琵琶八级（2026年9月）及钢琴五级资格，丰富校园课外活动。",
+    works_heading: "原创互动中文学习作品",
+    works_sub: "自主设计的网页版互动中文游戏与情境写作课堂，电脑与平板皆可直接体验。",
+    w1_title: "汉字精灵进化岛",
+    w1_meta: "互动识字系统 · SEN 正向激励生态",
+    w1_desc: "通过 20 岛精灵图鉴、三阶进化光环与 12 款手表收纳箱奖励，将认字练习转化为清晰可见的成就感，提升初小及不同学习需要学生的内在动机。",
+    w1_cta: "立即体验",
+    w2_title: "抢滩登陆・汉字特攻队",
+    w2_meta: "EDB 规范字形 · 粤普双语实战练习",
+    w2_desc: "涵盖六大字形结构拼字射击（152 字）与 12 据点课本词语造句，支持粤语与普通话发音切换、拼音辅助与军衔晋升，扎实掌握汉字结构与造句。",
+    w2_cta: "立即体验",
+    w3_title: "寒夜寻父记｜黄香寻父",
+    w3_meta: "情境式中文写作 · 人物外貌描写课堂",
+    w3_desc: "以传统孝道故事“黄香寻父”为主轴，通过故事闯关与结构支架，引导学生观察人物特征并撰写《寻人启事》，结合品德情意与实用写作训练。",
+    w3_cta: "立即体验",
+    cred_heading: "学术履历、专业资格与联络方式",
+    cred_sub: "完整呈现教育学历、香港名校教学领导经验与最新专业认证。",
+    edu_heading: "学历背景",
+    edu1_s: "香港都会大学",
+    edu1_d: "小学中国语文专科教育证书（主修：中文）",
+    edu2_s: "香港大学",
+    edu2_d: "对外汉语教学硕士（持有 IBDP 及 IBMYP 教学证书）",
+    edu3_s: "香港城市大学 ／ 法国巴黎第九大学",
+    edu3_d: "金融与精算数学理学硕士（主修：数学）",
+    edu4_s: "香港教育大学",
+    edu4_d: "教育学士（主修：数学，副修：常识；二级甲等荣誉）",
+    exp_heading: "教学领导与海外经历",
+    exp1_s: "柴湾角天主教小学｜助理小学学位教师 (APSM)",
+    exp1_d: "任教小二中文及小二、小三数学；负责幼小衔接、宣传组及国安教育小组事务。",
+    exp2_s: "圣类斯中学（小学部）｜中文及普通话科科主席",
+    exp2_d: "任教小一至小六中文、普通话及小一至小四数学；统筹科务课程并指导普通话朗诵校队。",
+    exp3_s: "海外语文学校及实习经历",
+    exp3_d: "爱尔兰都柏林 The Language House School of English 行政助理及课外活动导师；香港伊斯兰鲍伯涛纪念小学数学及常识科实习教师。",
+    qual_heading: "最新专业资格与语言",
+    q1: "香港教育局委托、香港教育大学主办“照顾不同学习需要”网上基础课程（30 小时，SE0020270001，2026–2027）",
+    q2: "中国民族管弦乐学会 琵琶八级证书（2026 年 9 月 9 日）；ABRSM 钢琴五级及乐理五级",
+    q3: "中国奥林匹克数学二级教练员（2025 年 8 月）；普通话水平测试（PSC）二级甲等",
+    q4: "特殊教育儿童工作员证书（HKSPT）；香港圣约翰救伤会急救、CPR 及 AED 证书；升旗队导师（2026 年 1 月）",
+    q5: "语言能力：普通话（母语）、粤语（近母语）、英语（流利）、日语（JLPT N5）",
+    contact_heading: "欢迎面试与教学交流",
+    contact_desc: "期待加入香港国际学校教学团队，为中文科、普通话科或数学科课堂注入专业深度与文化活力。",
+    c_phone_l: "电话",
+    c_email_l: "电邮",
+    c_loc_l: "地区",
+    c_loc_v: "香港新界葵青区",
+    c_web_l: "网站",
+    footer_copy: "© 2026 李竹（Ivy Li Zhu）· 香港注册教师个人教学网站",
+  },
   en: {
+    page_title: "Ivy Li Zhu — Chinese & Mathematics Educator | Portfolio Gallery",
     nav_pillars: "Strengths",
     nav_works: "Interactive Works",
     nav_credentials: "Credentials",
     nav_contact: "Contact",
+    hero_eyebrow: "HK Registered Teacher · Chinese, Putonghua & Mathematics",
     hero_title: "Inspiring Inquiry Across Chinese & Mathematics",
     hero_subtitle:
       "Ivy Li Zhu | Hong Kong Registered Teacher (EDB, Basic Law Test passed) with 13 years teaching Chinese, Putonghua, and Mathematics, including leadership as Panel Chair. Dual Master's degrees, IBDP & IBMYP Teaching Certificate, EDB SEN training, and Grade 8 Pipa musicianship.",
+    hl_1: "13 Years in HK Schools",
+    hl_2: "HKU & CityU Dual Master's",
+    hl_3: "IBDP & IBMYP Certified",
+    hl_4: "Pipa Grade 8 · EDB SEN",
     hero_cta: "Explore Original Chinese Works",
+    hero_cta_2: "Connect & Interview",
+    qr_badge: "Portfolio · Scan to Visit",
     qr_card_title: "Scan to View Educator Portfolio",
     pillars_heading: "Teaching Philosophy & Core Strengths",
     pillars_sub: "Student-centered inquiry uniting international bilingual pedagogy, mathematical logic, and cultural arts.",
     p1_t: "Bilingual IB & TCSL Pedagogy",
     p1_m: "HKU MTCSL · IBDP & IBMYP Certificate",
     p1_d: "Holder of Putonghua PSC Grade 2A and Primary Chinese Subject Knowledge certification, guiding multicultural learners toward confident literacy and expression.",
-    play_hint: "▶ Play Theme Animation",
     a1_seal: "IB",
     a1_title: "Bilingual Inquiry & Literacy",
     a1_sub: "HKU MTCSL · IBDP & IBMYP",
@@ -161,7 +260,10 @@ document.documentElement.classList.add("js-ready");
 
 function setLanguage(lang) {
   const dict = translations[lang] || translations.zh;
-  document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+  document.documentElement.lang = lang === "en" ? "en" : lang === "zh-Hans" ? "zh-Hans" : "zh-Hant";
+  if (dict.page_title) {
+    document.title = dict.page_title;
+  }
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) {
@@ -179,6 +281,17 @@ document.querySelectorAll(".lang-opt").forEach((btn) => {
   btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
 });
 
+// Gentle Hero Backdrop Crossfade (Indigo Gold -> Song Celadon -> Pipa Courtyard)
+const heroSlides = document.querySelectorAll(".hero-art-slide");
+if (heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let slideIdx = 0;
+  setInterval(() => {
+    heroSlides[slideIdx].classList.remove("is-active");
+    slideIdx = (slideIdx + 1) % heroSlides.length;
+    heroSlides[slideIdx].classList.add("is-active");
+  }, 5600);
+}
+
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -194,7 +307,7 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
 // ============================================================================
-// Interactive Theme Animations on Click (FE-010 Scroll, FE-070 Geometry, FE-071 Pipa)
+// Auto-Playing Theme Animations (FE-010 Scroll, FE-070 Geometry, FE-071 Pipa)
 // ============================================================================
 const activeLoops = new WeakMap();
 
@@ -243,7 +356,7 @@ function startCardAnim(box) {
         y: H * (0.25 + Math.random() * 0.7),
         vx: 0.35 + Math.random() * 0.55,
         vy: -0.25 - Math.random() * 0.4,
-        size: i < 8 ? 14 + Math.random() * 7 : 2 + Math.random() * 3,
+        size: i < 8 ? 15 + Math.random() * 7 : 2 + Math.random() * 3,
         char: i < 8 ? chars[i] : null,
         phase: Math.random() * Math.PI * 2,
       });
@@ -281,12 +394,11 @@ function startCardAnim(box) {
     ctx.clearRect(0, 0, W, H);
 
     if (type === "scroll") {
-      // Golden water ripples
       for (let k = 0; k < 3; k++) {
         const prog = (t * 0.35 + k * 0.33) % 1;
         ctx.beginPath();
         ctx.ellipse(W * 0.5, H * 0.82, W * 0.42 * prog, H * 0.14 * prog, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(224, 191, 123, ${(1 - prog) * 0.65})`;
+        ctx.strokeStyle = `rgba(236, 208, 140, ${(1 - prog) * 0.7})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
@@ -298,59 +410,56 @@ function startCardAnim(box) {
         const alpha = 0.45 + 0.45 * Math.sin(t * 2.2 + p.phase);
         if (p.char) {
           ctx.font = `700 ${p.size}px "DFKai-SB", "BiauKai", "標楷體", "LXGW WenKai TC", serif`;
-          ctx.fillStyle = `rgba(246, 226, 175, ${alpha})`;
+          ctx.fillStyle = `rgba(250, 232, 184, ${alpha})`;
           ctx.fillText(p.char, p.x, p.y);
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(232, 203, 134, ${alpha})`;
+          ctx.fillStyle = `rgba(236, 208, 140, ${alpha})`;
           ctx.fill();
         }
       });
     } else if (type === "geometry") {
       const cx = W * 0.5;
       const cy = H * 0.54;
-      // Rotating golden-ratio compass arcs
       for (let rIdx = 1; rIdx <= 3; rIdx++) {
         const rad = Math.min(W, H) * (0.16 * rIdx);
         ctx.beginPath();
         const start = t * (rIdx % 2 === 0 ? -0.6 : 0.5) + rIdx;
         ctx.arc(cx, cy, rad, start, start + Math.PI * 1.35);
-        ctx.strokeStyle = `rgba(242, 217, 158, ${0.58 - rIdx * 0.12})`;
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = `rgba(246, 222, 166, ${0.62 - rIdx * 0.12})`;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
       }
-      // Constellation lines & twinkling math symbols
       ctx.beginPath();
       for (let i = 0; i < 6; i++) {
         const p = particles[i];
         if (i === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       }
-      ctx.strokeStyle = "rgba(242, 217, 158, 0.3)";
+      ctx.strokeStyle = "rgba(246, 222, 166, 0.34)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
       particles.forEach((p) => {
         const glow = 0.45 + 0.55 * Math.sin(t * 2.6 + p.phase);
         if (p.sym) {
-          ctx.font = `700 16px "Times New Roman", "DFKai-SB", "標楷體", serif`;
-          ctx.fillStyle = `rgba(255, 244, 214, ${glow})`;
+          ctx.font = `700 17px "Times New Roman", "DFKai-SB", "標楷體", serif`;
+          ctx.fillStyle = `rgba(255, 246, 220, ${glow})`;
           ctx.fillText(p.sym, p.x, p.y + Math.sin(t + p.phase) * 4);
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 245, 219, ${glow})`;
+          ctx.fillStyle = `rgba(255, 246, 220, ${glow})`;
           ctx.fill();
         }
       });
     } else if (type === "pipa") {
-      // Plucked Pipa acoustic golden rings
       for (let k = 0; k < 3; k++) {
         const prog = (t * 0.42 + k * 0.33) % 1;
         ctx.beginPath();
         ctx.arc(W * 0.58, H * 0.56, Math.min(W, H) * 0.55 * prog, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(240, 210, 140, ${(1 - prog) * 0.72})`;
+        ctx.strokeStyle = `rgba(245, 215, 146, ${(1 - prog) * 0.74})`;
         ctx.lineWidth = 1.6;
         ctx.stroke();
       }
@@ -364,8 +473,8 @@ function startCardAnim(box) {
         }
         const alpha = 0.5 + 0.45 * Math.sin(t * 2.4 + p.phase);
         if (p.note) {
-          ctx.font = `700 16px "DFKai-SB", "BiauKai", "標楷體", "LXGW WenKai TC", serif`;
-          ctx.fillStyle = `rgba(255, 242, 200, ${alpha})`;
+          ctx.font = `700 17px "DFKai-SB", "BiauKai", "標楷體", "LXGW WenKai TC", serif`;
+          ctx.fillStyle = `rgba(255, 244, 206, ${alpha})`;
           ctx.fillText(p.note, p.x, p.y);
         } else if (p.petal) {
           ctx.save();
@@ -373,13 +482,13 @@ function startCardAnim(box) {
           ctx.rotate(p.rot);
           ctx.beginPath();
           ctx.ellipse(0, 0, 6, 3.2, 0, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(252, 204, 212, ${alpha * 0.85})`;
+          ctx.fillStyle = `rgba(252, 204, 212, ${alpha * 0.88})`;
           ctx.fill();
           ctx.restore();
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(240, 210, 140, ${alpha})`;
+          ctx.fillStyle = `rgba(245, 215, 146, ${alpha})`;
           ctx.fill();
         }
       });
@@ -392,7 +501,6 @@ function startCardAnim(box) {
   frame();
 }
 
-// Auto-start all 3 card animations immediately on load (no click required)
 function initAllCardAnims() {
   document.querySelectorAll(".card-media-interactive").forEach((box) => {
     stopCardAnim(box);
