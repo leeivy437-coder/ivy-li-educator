@@ -37,15 +37,50 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.7;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(circle at 12% 8%, rgba(166, 124, 55, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 88% 20%, rgba(32, 75, 66, 0.06) 0%, transparent 45%);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a67c37' stroke-opacity='0.085' stroke-width='1'%3E%3Cpath d='M0 60 Q30 42 60 60 T120 60'/%3E%3Cpath d='M0 120 Q30 102 60 120 T120 120'/%3E%3Ccircle cx='60' cy='30' r='10'/%3E%3Ccircle cx='60' cy='30' r='5'/%3E%3Cpath d='M12 12 h18 v18 h-12 v-12 h6'/%3E%3Cpath d='M108 108 h-18 v-18 h12 v12 h-6'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 8%, rgba(166, 124, 55, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(32, 75, 66, 0.07) 0%, transparent 45%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Widescreen Left & Right Delicate Chinese Lattice & Bamboo Side Ornaments */
+@media (min-width: 1240px) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 72px;
+    bottom: 24px;
+    width: calc((100vw - 1160px) / 2 - 14px);
+    max-width: 160px;
+    min-width: 36px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+    background-repeat: repeat-y;
+    background-size: 96px auto;
+  }
+
+  body::before {
+    left: 10px;
+    background-position: left top;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='320' viewBox='0 0 96 320'%3E%3Cg fill='none' stroke='%23a67c37' stroke-opacity='0.34' stroke-width='1.1'%3E%3Cline x1='16' y1='0' x2='16' y2='320'/%3E%3Cline x1='22' y1='0' x2='22' y2='320' stroke-opacity='0.18'/%3E%3Crect x='8' y='28' width='16' height='16' rx='2'/%3E%3Crect x='11' y='31' width='10' height='10'/%3E%3Cpath d='M22 86 C36 86 42 74 56 76 C64 77 66 86 58 92 C48 99 34 94 22 98'/%3E%3Cpath d='M22 98 C34 104 46 112 38 122 C32 128 26 122 22 116'/%3E%3Cpath d='M16 176 L34 158 M24 168 C36 164 46 154 54 144 C44 158 34 168 24 172' stroke='%23204b42' stroke-opacity='0.28'/%3E%3Cpath d='M16 200 L40 190 M30 194 C42 194 54 198 62 204 C50 202 38 200 28 197' stroke='%23204b42' stroke-opacity='0.26'/%3E%3Crect x='8' y='262' width='16' height='16' rx='2'/%3E%3Ccircle cx='16' cy='270' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body::after {
+    right: 10px;
+    background-position: right top;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='320' viewBox='0 0 96 320'%3E%3Cg fill='none' stroke='%23a67c37' stroke-opacity='0.34' stroke-width='1.1' transform='translate(96,0) scale(-1,1)'%3E%3Cline x1='16' y1='0' x2='16' y2='320'/%3E%3Cline x1='22' y1='0' x2='22' y2='320' stroke-opacity='0.18'/%3E%3Crect x='8' y='28' width='16' height='16' rx='2'/%3E%3Crect x='11' y='31' width='10' height='10'/%3E%3Cpath d='M22 86 C36 86 42 74 56 76 C64 77 66 86 58 92 C48 99 34 94 22 98'/%3E%3Cpath d='M22 98 C34 104 46 112 38 122 C32 128 26 122 22 116'/%3E%3Cpath d='M16 176 L34 158 M24 168 C36 164 46 154 54 144 C44 158 34 168 24 172' stroke='%23204b42' stroke-opacity='0.28'/%3E%3Cpath d='M16 200 L40 190 M30 194 C42 194 54 198 62 204 C50 202 38 200 28 197' stroke='%23204b42' stroke-opacity='0.26'/%3E%3Crect x='8' y='262' width='16' height='16' rx='2'/%3E%3Ccircle cx='16' cy='270' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
 }
 
 img {
@@ -218,12 +253,17 @@ a {
 .hero-title {
   margin: 0 0 16px;
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 2.85vw, 2.45rem);
+  font-size: clamp(1.5rem, 2.3vw, 2.15rem);
   font-weight: 700;
-  line-height: 1.26;
+  line-height: 1.28;
   letter-spacing: 0.01em;
-  text-wrap: balance;
   color: #ffffff;
+}
+
+@media (min-width: 961px) {
+  .hero-title {
+    white-space: nowrap;
+  }
 }
 
 .hero-subtitle {

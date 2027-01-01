@@ -7,7 +7,7 @@ const translations = {
     hero_title: "以探究啟迪思維，以雙語連結世界",
     hero_subtitle:
       "李竹（Ivy Li Zhu）｜香港教育局註冊教師（已通過《基本法》測試），深耕香港中文、普通話及數學教育十三載，曾任名校中文及普通話科科主席。兼具語文與數學雙碩士學歷、IBDP／IBMYP 教學證書、融合教育培訓及琵琶八級中樂專長。",
-    hero_cta: "體驗三款原創中文互動作品",
+    hero_cta: "體驗原創中文互動作品",
     qr_card_title: "掃碼隨時瀏覽教學作品集",
     pillars_heading: "教學理念與核心專長",
     pillars_sub: "以學生探究為核心，融匯國際雙語課程、數理邏輯啟迪與東方美育涵養。",
@@ -85,7 +85,7 @@ const translations = {
     hero_title: "Inspiring Inquiry Across Chinese & Mathematics",
     hero_subtitle:
       "Ivy Li Zhu | Hong Kong Registered Teacher (EDB, Basic Law Test passed) with 13 years teaching Chinese, Putonghua, and Mathematics, including leadership as Panel Chair. Dual Master's degrees, IBDP & IBMYP Teaching Certificate, EDB SEN training, and Grade 8 Pipa musicianship.",
-    hero_cta: "Explore 3 Interactive Chinese Works",
+    hero_cta: "Explore Original Chinese Works",
     qr_card_title: "Scan to View Educator Portfolio",
     pillars_heading: "Teaching Philosophy & Core Strengths",
     pillars_sub: "Student-centered inquiry uniting international bilingual pedagogy, mathematical logic, and cultural arts.",
