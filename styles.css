@@ -378,6 +378,15 @@ a {
   transition: transform 320ms var(--ease-out);
 }
 
+.card-media-contain {
+  background-color: #fbf7ff;
+}
+
+.card-media-contain img {
+  object-fit: contain;
+  padding: 6px;
+}
+
 .card-art:hover .card-media img,
 .card-work:hover .card-media img {
   transform: scale(1.04);
