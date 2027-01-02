@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>幼小銜接課程統籌作品集｜金字奇遇記（第二期・三節完整課程）— 李竹 Ivy Li Zhu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f4f5f0;
+      --bg-card: rgba(253, 250, 241, 0.95);
+      --ink-teal: #143a40;
+      --ink-teal-hover: #0d2a2f;
+      --ink-primary: #1c2429;
+      --ink-muted: #4b4942;
+      --cinnabar: #c24036;
+      --gold: #c29b54;
+      --gold-deep: #8b6628;
+      --gold-light: #ebd397;
+      --border-card: #dfd3ba;
+      --shadow-card: 0 8px 26px rgba(20, 58, 64, 0.07);
+      --font-main: "Times New Roman", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "LXGW WenKai TC", serif;
+      --text-heading: clamp(1.7rem, 2.4vw, 2.1rem);
+      --text-body: 1.18rem;
+      --text-sm: 1.02rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--font-main);
+      font-size: var(--text-body);
+      line-height: 1.8;
+      color: var(--ink-primary);
+      background: var(--bg-canvas) url('../assets/bg-fe010-magnolia.jpg') center top / cover fixed no-repeat;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: min(1120px, 90vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 250, 243, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(194, 155, 84, 0.36);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-teal);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-card);
+      background: rgba(255, 253, 248, 0.95);
+      transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .back-link:hover {
+      border-color: var(--cinnabar);
+      color: var(--cinnabar);
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1.5px solid rgba(194, 155, 84, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 253, 248, 0.95);
+    }
+    .lang-opt {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .lang-opt + .lang-opt { border-left: 1px solid rgba(194, 155, 84, 0.28); }
+    .lang-opt.is-active { background: var(--ink-teal); color: #fff; }
+
+    /* Main */
+    .page-main { padding: 34px 0 76px; }
+    .stack { display: flex; flex-direction: column; gap: 36px; }
+
+    /* Editorial Card */
+    .panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--border-card);
+      border-top: 7px solid var(--ink-teal);
+      border-radius: 16px;
+      box-shadow: inset 0 1.5px 0 var(--gold), var(--shadow-card);
+      padding: 32px 36px;
+    }
+
+    /* Hero */
+    .hero-panel {
+      text-align: center;
+      padding: 40px 44px;
+    }
+    .hero-panel h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+      line-height: 1.24;
+      color: var(--ink-teal);
+    }
+    .hero-panel p {
+      margin: 0 auto 24px;
+      max-width: 60ch;
+      color: var(--ink-muted);
+    }
+
+    /* Segmented Session Tabs (Non-button connected control) */
+    .session-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 253, 248, 0.96);
+    }
+    .session-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 15px 16px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .session-tab + .session-tab { border-left: 1.5px solid var(--border-card); }
+    .session-tab:hover { background: rgba(20, 58, 64, 0.06); color: var(--ink-teal); }
+    .session-tab.is-active {
+      background: var(--ink-teal);
+      color: #fffdf7;
+    }
+    .session-tab small {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .session-pane { display: none; }
+    .session-pane.is-active { display: flex; flex-direction: column; gap: 28px; }
+
+    .section-h2 {
+      margin: 0 0 8px;
+      font-size: var(--text-heading);
+      color: var(--ink-teal);
+    }
+    .section-desc {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    /* Two-column editorial split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .media-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-card);
+      background: #fffdf8;
+    }
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: var(--ink-teal);
+      color: #fffdf7;
+      font-size: var(--text-body);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--ink-teal-hover); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-card);
+      background: #fffdf8;
+      color: var(--ink-teal);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+    .btn-outline:hover, .btn-outline.is-active {
+      border-color: var(--cinnabar);
+      color: var(--cinnabar);
+      background: #fdf2f0;
+    }
+
+    /* Segmented toggle inside panels */
+    .seg-toggle {
+      display: inline-flex;
+      border: 1.5px solid var(--border-card);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fffdf8;
+      margin-bottom: 18px;
+    }
+    .seg-toggle button {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .seg-toggle button + button { border-left: 1px solid var(--border-card); }
+    .seg-toggle button.is-active { background: var(--ink-teal); color: #fff; }
+
+    /* Lesson 2 Interactive DIY Magnet Studio */
+    .diy-studio {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .magnet-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .magnet-canvas {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      border-radius: 20px;
+      background: #fffdf7;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(20, 58, 64, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .magnet-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .magnet-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+    .magnet-icon-img {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .magnet-word {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-teal);
+      line-height: 1.2;
+    }
+    .diy-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .control-group label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Word Card Audio Gallery */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .word-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+      padding: 0;
+    }
+    .word-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cinnabar);
+    }
+    .word-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-card);
+    }
+    .word-card-meta {
+      padding: 10px 12px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-teal);
+    }
+
+    /* Lesson 3 Interactive 15-Page Storybook Reader */
+    .storybook-reader {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .storybook-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border-card);
+      background: #14262e;
+    }
+    .storybook-stage img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #14262e;
+    }
+    .storybook-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-indicator {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-teal);
+      font-variant-numeric: tabular-nums;
+    }
+    .poem-box {
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: rgba(20, 58, 64, 0.05);
+      border: 1px solid var(--border-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .poem-lines {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-teal);
+      line-height: 1.9;
+    }
+
+    @media (max-width: 860px) {
+      .session-tabs, .split-2, .diy-studio, .word-grid {
+        grid-template-columns: 1fr;
+      }
+      .session-tab + .session-tab {
+        border-left: none;
+        border-top: 1px solid var(--border-card);
+      }
+      .panel, .hero-panel { padding: 24px 20px; }
+      .magnet-canvas { width: 270px; height: 270px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="back-link" href="../index.html#works" data-i18n="back_home">← 返回個人教學網站</a>
+      <div class="lang-switch" role="radiogroup" aria-label="Language Switch">
+        <button type="button" class="lang-opt is-active" data-lang="zh" aria-checked="true" role="radio">繁中</button>
+        <button type="button" class="lang-opt" data-lang="zh-Hans" aria-checked="false" role="radio">简中</button>
+        <button type="button" class="lang-opt" data-lang="en" aria-checked="false" role="radio">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container stack">
+
+      <!-- Hero Overview -->
+      <section class="panel hero-panel">
+        <h1 data-i18n="kp_title">幼小銜接中華文化課程統籌作品集｜金字奇遇記</h1>
+        <p data-i18n="kp_subtitle">
+          由李竹（Ivy Li Zhu）全程獨立統籌與設計的第二期幼小銜接三節中文課程（K2 / K3 雙階分層），以「金」字與「釒」部首為主軸，串聯原創繪本故事、國寶美勞、互動識字遊戲、傳統紋飾文創與唐詩《金縷衣》惜時教育。
+        </p>
+
+        <div class="session-tabs" role="tablist" aria-label="Three Sessions">
+          <button type="button" class="session-tab is-active" data-tab="s1" role="tab" aria-selected="true">
+            <span data-i18n="tab1_t">第一節｜認識「金」字與國寶</span>
+            <small data-i18n="tab1_s">繪本尋寶 · K2/K3 雙階國寶 · 猜猜樂遊戲</small>
+          </button>
+          <button type="button" class="session-tab" data-tab="s2" role="tab" aria-selected="false">
+            <span data-i18n="tab2_t">第二節｜金部首組詞與磁鐵冰箱貼</span>
+            <small data-i18n="tab2_s">12 字詞卡點讀 · 雲紋／回字紋 DIY 互動台</small>
+          </button>
+          <button type="button" class="session-tab" data-tab="s3" role="tab" aria-selected="false">
+            <span data-i18n="tab3_t">第三節｜唐詩《金縷衣》繪本與美育</span>
+            <small data-i18n="tab3_s">15 頁原創互動繪本 · 粵普古詩朗讀</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SESSION 1: 認識金字與金部首（繪本 + 雙階工作紙 + 原版互動遊戲）
+           ================================================================ -->
+      <section class="session-pane is-active" id="pane-s1">
+        <article class="panel">
+          <h2 class="section-h2" data-i18n="s1_h1">一、原創繪本《月光森林尋寶記》與《金部首猜猜樂》</h2>
+          <p class="section-desc" data-i18n="s1_d1">
+            從甲骨文與實物引入「金」字演變，搭配課堂實戰互動網頁遊戲《金部首猜猜樂》，讓幼兒在尋寶任務中分辨「釒」部首漢字。
+          </p>
+          <div class="split-2">
+            <div class="media-frame">
+              <img src="assets/l1_game_preview.jpg" alt="金部首猜猜樂互動遊戲畫面" />
+            </div>
+            <div>
+              <p data-i18n="s1_game_desc">
+                本遊戲專為幼小銜接課堂電子白板與平板設計，內建可愛部首圖卡、即時音效回饋與尋寶闖關機制。點擊下方按鈕即可直接試玩第一節原版課堂遊戲。
+              </p>
+              <a class="btn-primary" href="metal-game.html" target="_blank" rel="noopener noreferrer" data-i18n="s1_play_btn">
+                立即試玩《金部首猜猜樂》原版遊戲
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="section-h2" data-i18n="s1_h2">二、K2 / K3 雙階差異化國寶美勞設計（點擊切換對比）</h2>
+          <p class="section-desc" data-i18n="s1_d2">
+            針對 K2 與 K3 幼兒的小肌肉發展與識字量，設計兩套難度遞進的中華國寶主題工作紙，兼顧文化啟蒙與幼小銜接寫前訓練。
+          </p>
+
+          <div class="seg-toggle" role="tablist" aria-label="K2 vs K3 Comparison">
+            <button type="button" class="is-active" data-tier="k2" data-i18n="tier_k2">K2 階｜漢代・上字大褭蹏金</button>
+            <button type="button" data-tier="k3" data-i18n="tier_k3">K3 階｜古蜀・三星堆黃金面具</button>
+          </div>
+
+          <div class="split-2">
+            <div class="media-frame">
+              <img id="tierImg" src="assets/l1_k2_demo.jpg" alt="K2 上字大褭蹏金示範工作紙" />
+            </div>
+            <div>
+              <h3 id="tierTitle" style="margin:0 0 10px;color:var(--ink-teal);" data-i18n="k2_title">K2 示範工作紙：認識漢代「上字大褭蹏金」</h3>
+              <p id="tierDesc" style="margin:0 0 16px;color:var(--ink-muted);" data-i18n="k2_desc">
+                以流暢的大輪廓線稿降低小肌肉挫敗感，結合「金」字筆順描寫與金色拼貼，讓 K2 幼兒輕鬆認識古代黃金鑄幣文化並建立寫字自信。
+              </p>
+              <div class="media-frame" style="margin-top:16px;">
+                <img src="assets/l1_storybook_overview.jpg" alt="月光森林尋寶記繪本簡報總覽" />
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           SESSION 2: 金部首組詞與傳統紋飾磁鐵冰箱貼（互動 DIY + 字卡點讀）
+           ================================================================ -->
+      <section class="session-pane" id="pane-s2">
+        <article class="panel">
+          <h2 class="section-h2" data-i18n="s2_h1">一、互動體驗：傳統紋飾「金部首磁鐵冰箱貼」DIY 工作坊</h2>
+          <p class="section-desc" data-i18n="s2_d1">
+            將中國傳統「回字紋」與「雲紋」融入生活中常見的金屬物品，讓孩子在動手設計文創冰箱貼的同時，自然掌握「釒」部首字與生活組詞。請親自搭配試玩！
+          </p>
+
+          <div class="diy-studio">
+            <div class="magnet-preview-box">
+              <div class="magnet-canvas" aria-label="磁鐵冰箱貼即時預覽">
+                <img id="magnetFrame" class="magnet-frame-img" src="assets/l2_frame_hui.png" alt="傳統紋飾邊框" />
+                <div class="magnet-center">
+                  <img id="magnetIcon" class="magnet-icon-img" src="assets/l2_icon_coin.jpg" alt="銅錢插圖" />
+                  <div id="magnetWord" class="magnet-word">銅錢</div>
+                </div>
+              </div>
+              <div class="choice-row">
+                <button type="button" class="btn-outline" id="btnSpeakYue" data-i18n="speak_yue">🔊 粵語朗讀</button>
+                <button type="button" class="btn-outline" id="btnSpeakMando" data-i18n="speak_mando">🔊 普通話朗讀</button>
+              </div>
+            </div>
+
+            <div class="diy-controls">
+              <div class="control-group">
+                <label data-i18n="diy_l1">1. 選擇中國傳統紋飾邊框</label>
+                <div class="choice-row">
+                  <button type="button" class="btn-outline is-active" data-frame="hui" data-i18n="frame_hui">回字紋（連綿不斷）</button>
+                  <button type="button" class="btn-outline" data-frame="yun" data-i18n="frame_yun">祥雲紋（吉祥如意）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label data-i18n="diy_l2">2. 選擇生活「釒」部首主題物件</label>
+                <div class="choice-row">
+                  <button type="button" class="btn-outline is-active" data-item="coin" data-i18n="item_coin">銅錢（銅・錢）</button>
+                  <button type="button" class="btn-outline" data-item="piano" data-i18n="item_piano">鋼琴（鋼）</button>
+                  <button type="button" class="btn-outline" data-item="clock" data-i18n="item_clock">鬧鐘（鐘）</button>
+                  <button type="button" class="btn-outline" data-item="nail" data-i18n="item_nail">鐵釘（鐵・釘）</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label data-i18n="diy_l3">課堂真實示範成品對照</label>
+                <div class="media-frame" style="max-width:260px;">
+                  <img id="magnetRealDemo" src="assets/l2_demo_coin.jpg" alt="磁鐵冰箱貼示範成品" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2 class="section-h2" data-i18n="s2_h2">二、金部首組詞字卡點讀畫廊（點擊卡片即時發音）</h2>
+          <p class="section-desc" data-i18n="s2_d2">
+            完整覆蓋 12 個核心「釒」部首漢字（釘、針、鈴、銀、銅、鋼、錢、鎖、鏡、鐘、鐵、鑰），以下精選 6 張課堂組詞圖卡，點擊即可朗讀。
+          </p>
+          <div class="word-grid">
+            <button type="button" class="word-card" data-speak="銅，銅錢，銅牌">
+              <img src="assets/l2_card_銅.jpg" alt="銅字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 銅 · 銅錢 / 銅牌</div>
+            </button>
+            <button type="button" class="word-card" data-speak="鋼，鋼琴，鋼筆">
+              <img src="assets/l2_card_鋼.jpg" alt="鋼字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 鋼 · 鋼琴 / 鋼筆</div>
+            </button>
+            <button type="button" class="word-card" data-speak="鐘，鬧鐘，時鐘">
+              <img src="assets/l2_card_鐘.jpg" alt="鐘字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 鐘 · 鬧鐘 / 時鐘</div>
+            </button>
+            <button type="button" class="word-card" data-speak="鐵，鐵釘，地鐵">
+              <img src="assets/l2_card_鐵.jpg" alt="鐵字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 鐵 · 鐵釘 / 地鐵</div>
+            </button>
+            <button type="button" class="word-card" data-speak="錢，錢包，金錢">
+              <img src="assets/l2_card_錢.jpg" alt="錢字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 錢 · 錢包 / 金錢</div>
+            </button>
+            <button type="button" class="word-card" data-speak="鏡，鏡子，眼鏡">
+              <img src="assets/l2_card_鏡.jpg" alt="鏡字組詞卡" loading="lazy" />
+              <div class="word-card-meta">🔊 鏡 · 鏡子 / 眼鏡</div>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           SESSION 3: 唐詩《金縷衣》15 頁互動翻頁繪本與朗讀
+           ================================================================ -->
+      <section class="session-pane" id="pane-s3">
+        <article class="panel">
+          <h2 class="section-h2" data-i18n="s3_h1">原創 15 頁互動繪本：《金縷衣》與惜時美育課堂</h2>
+          <p class="section-desc" data-i18n="s3_d1">
+            將唐詩《金縷衣》轉化為適合 K2/K3 幼兒理解的 15 頁奇幻繪本故事，引導孩子體會「珍惜光陰、把握當下」的品德情意，並延伸「自製金縷衣」創意美勞。點擊左右按鈕即可翻頁閱讀！
+          </p>
+
+          <div class="storybook-reader">
+            <div class="storybook-stage">
+              <img id="bookPageImg" src="assets/l3_p01.jpg" alt="金縷衣繪本第 1 頁" />
+            </div>
+
+            <div class="storybook-bar">
+              <button type="button" class="btn-outline" id="btnPrevPage" data-i18n="prev_page">← 上一頁</button>
+              <span class="page-indicator" id="bookPageIndicator">第 1 / 15 頁</span>
+              <button type="button" class="btn-primary" id="btnNextPage" data-i18n="next_page">下一頁 →</button>
+            </div>
+
+            <div class="poem-box">
+              <p class="poem-lines">
+                《金縷衣》唐・杜秋娘<br />
+                勸君莫惜金縷衣，勸君惜取少年時。<br />
+                花開堪折直須折，莫待無花空折枝。
+              </p>
+              <div class="choice-row">
+                <button type="button" class="btn-outline" id="btnPoemYue" data-i18n="poem_yue">🔊 粵語誦讀全詩</button>
+                <button type="button" class="btn-outline" id="btnPoemMando" data-i18n="poem_mando">🔊 普通話誦讀全詩</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const i18n = {
+      zh: {
+        back_home: "← 返回個人教學網站",
+        kp_title: "幼小銜接中華文化課程統籌作品集｜金字奇遇記",
+        kp_subtitle: "由李竹（Ivy Li Zhu）全程獨立統籌與設計的第二期幼小銜接三節中文課程（K2 / K3 雙階分層），以「金」字與「釒」部首為主軸，串聯原創繪本故事、國寶美勞、互動識字遊戲、傳統紋飾文創與唐詩《金縷衣》惜時教育。",
+        tab1_t: "第一節｜認識「金」字與國寶",
+        tab1_s: "繪本尋寶 · K2/K3 雙階國寶 · 猜猜樂遊戲",
+        tab2_t: "第二節｜金部首組詞與磁鐵冰箱貼",
+        tab2_s: "12 字詞卡點讀 · 雲紋／回字紋 DIY 互動台",
+        tab3_t: "第三節｜唐詩《金縷衣》繪本與美育",
+        tab3_s: "15 頁原創互動繪本 · 粵普古詩朗讀",
+        s1_h1: "一、原創繪本《月光森林尋寶記》與《金部首猜猜樂》",
+        s1_d1: "從甲骨文與實物引入「金」字演變，搭配課堂實戰互動網頁遊戲《金部首猜猜樂》，讓幼兒在尋寶任務中分辨「釒」部首漢字。",
+        s1_game_desc: "本遊戲專為幼小銜接課堂電子白板與平板設計，內建可愛部首圖卡、即時音效回饋與尋寶闖關機制。點擊下方按鈕即可直接試玩第一節原版課堂遊戲。",
+        s1_play_btn: "立即試玩《金部首猜猜樂》原版遊戲",
+        s1_h2: "二、K2 / K3 雙階差異化國寶美勞設計（點擊切換對比）",
+        s1_d2: "針對 K2 與 K3 幼兒的小肌肉發展與識字量，設計兩套難度遞進的中華國寶主題工作紙，兼顧文化啟蒙與幼小銜接寫前訓練。",
+        tier_k2: "K2 階｜漢代・上字大褭蹏金",
+        tier_k3: "K3 階｜古蜀・三星堆黃金面具",
+        k2_title: "K2 示範工作紙：認識漢代「上字大褭蹏金」",
+        k2_desc: "以流暢的大輪廓線稿降低小肌肉挫敗感，結合「金」字筆順描寫與金色拼貼，讓 K2 幼兒輕鬆認識古代黃金鑄幣文化並建立寫字自信。",
+        k3_title: "K3 示範工作紙：探索古蜀「三星堆黃金面具」",
+        k3_desc: "進階挑戰更具細節的三星堆黃金面具線條與紋飾，結合「釒」部首認讀與延伸詞語書寫，深化 K3 幼兒的觀察力與中華歷史文化興趣。",
+        s2_h1: "一、互動體驗：傳統紋飾「金部首磁鐵冰箱貼」DIY 工作坊",
+        s2_d1: "將中國傳統「回字紋」與「雲紋」融入生活中常見的金屬物品，讓孩子在動手設計文創冰箱貼的同時，自然掌握「釒」部首字與生活組詞。請親自搭配試玩！",
+        speak_yue: "🔊 粵語朗讀",
+        speak_mando: "🔊 普通話朗讀",
+        diy_l1: "1. 選擇中國傳統紋飾邊框",
+        frame_hui: "回字紋（連綿不斷）",
+        frame_yun: "祥雲紋（吉祥如意）",
+        diy_l2: "2. 選擇生活「釒」部首主題物件",
+        item_coin: "銅錢（銅・錢）",
+        item_piano: "鋼琴（鋼）",
+        item_clock: "鬧鐘（鐘）",
+        item_nail: "鐵釘（鐵・釘）",
+        diy_l3: "課堂真實示範成品對照",
+        s2_h2: "二、金部首組詞字卡點讀畫廊（點擊卡片即時發音）",
+        s2_d2: "完整覆蓋 12 個核心「釒」部首漢字（釘、針、鈴、銀、銅、鋼、錢、鎖、鏡、鐘、鐵、鑰），以下精選 6 張課堂組詞圖卡，點擊即可朗讀。",
+        s3_h1: "原創 15 頁互動繪本：《金縷衣》與惜時美育課堂",
+        s3_d1: "將唐詩《金縷衣》轉化為適合 K2/K3 幼兒理解的 15 頁奇幻繪本故事，引導孩子體會「珍惜光陰、把握當下」的品德情意，並延伸「自製金縷衣」創意美勞。點擊左右按鈕即可翻頁閱讀！",
+        prev_page: "← 上一頁",
+        next_page: "下一頁 →",
+        poem_yue: "🔊 粵語誦讀全詩",
+        poem_mando: "🔊 普通話誦讀全詩"
+      },
+      "zh-Hans": {
+        back_home: "← 返回个人教学网站",
+        kp_title: "幼小衔接中华文化课程统筹作品集｜金字奇遇记",
+        kp_subtitle: "由李竹（Ivy Li Zhu）全程独立统筹与设计的第二期幼小衔接三节中文课程（K2 / K3 双阶分层），以“金”字与“钅”部首为主轴，串联原创绘本故事、国宝美劳、互动识字游戏、传统纹饰文创与唐诗《金缕衣》惜时教育。",
+        tab1_t: "第一节｜认识“金”字与国宝",
+        tab1_s: "绘本寻宝 · K2/K3 双阶国宝 · 猜猜乐游戏",
+        tab2_t: "第二节｜金部首组词与磁铁冰箱贴",
+        tab2_s: "12 字词卡点读 · 云纹／回字纹 DIY 互动台",
+        tab3_t: "第三节｜唐诗《金缕衣》绘本与美育",
+        tab3_s: "15 页原创互动绘本 · 粤普古诗朗读",
+        s1_h1: "一、原创绘本《月光森林寻宝记》与《金部首猜猜乐》",
+        s1_d1: "从甲骨文与实物引入“金”字演变，搭配课堂实战互动网页游戏《金部首猜猜乐》，让幼儿在寻宝任务中分辨“釒”部首汉字。",
+        s1_game_desc: "本游戏专为幼小衔接课堂电子白板与平板设计，内置可爱部首图卡、即时音效反馈与寻宝闯关机制。点击下方按钮即可直接试玩第一节原版课堂游戏。",
+        s1_play_btn: "立即试玩《金部首猜猜乐》原版游戏",
+        s1_h2: "二、K2 / K3 双阶差异化国宝美劳设计（点击切换对比）",
+        s1_d2: "针对 K2 与 K3 幼儿的小肌肉发展与识字量，设计两套难度递进的中华国宝主题工作纸，兼顾文化启蒙与幼小衔接写前训练。",
+        tier_k2: "K2 阶｜汉代・上字大褭蹏金",
+        tier_k3: "K3 阶｜古蜀・三星堆黄金面具",
+        k2_title: "K2 示范工作纸：认识汉代“上字大褭蹏金”",
+        k2_desc: "以流畅的大轮廓线稿降低小肌肉挫败感，结合“金”字笔顺描写与金色拼贴，让 K2 幼儿轻松认识古代黄金铸币文化并建立写字自信。",
+        k3_title: "K3 示范工作纸：探索古蜀“三星堆黄金面具”",
+        k3_desc: "进阶挑战更具细节的三星堆黄金面具线条与纹饰，结合“釒”部首认读与延伸词语书写，深化 K3 幼儿的观察力与中华历史文化兴趣。",
+        s2_h1: "一、互动体验：传统纹饰“金部首磁铁冰箱贴”DIY 工作坊",
+        s2_d1: "将中国传统“回字纹”与“云纹”融入生活中常见的金属物品，让孩子在动手设计文创冰箱贴的同时，自然掌握“釒”部首字与生活组词。请亲自搭配试玩！",
+        speak_yue: "🔊 粤语朗读",
+        speak_mando: "🔊 普通话朗读",
+        diy_l1: "1. 选择中国传统纹饰边框",
+        frame_hui: "回字纹（连绵不断）",
+        frame_yun: "祥云纹（吉祥如意）",
+        diy_l2: "2. 选择生活“釒”部首主题物件",
+        item_coin: "铜钱（铜・钱）",
+        item_piano: "钢琴（钢）",
+        item_clock: "闹钟（钟）",
+        item_nail: "铁钉（铁・钉）",
+        diy_l3: "课堂真实示范成品对照",
+        s2_h2: "二、金部首组词字卡点读画廊（点击卡片即时发音）",
+        s2_d2: "完整覆盖 12 个核心“釒”部首汉字（钉、针、铃、银、铜、钢、钱、锁、镜、钟、铁、钥），以下精选 6 张课堂组词图卡，点击即可朗读。",
+        s3_h1: "原创 15 页互动绘本：《金缕衣》与惜时美育课堂",
+        s3_d1: "将唐诗《金缕衣》转化为适合 K2/K3 幼儿理解的 15 页奇幻绘本故事，引导孩子体会“珍惜光阴、把握当下”的品德情意，并延伸“自制金缕衣”创意美劳。点击左右按钮即可翻页阅读！",
+        prev_page: "← 上一页",
+        next_page: "下一页 →",
+        poem_yue: "🔊 粤语诵读全诗",
+        poem_mando: "🔊 普通话诵读全诗"
+      },
+      en: {
+        back_home: "← Back to Educator Portfolio",
+        kp_title: "K–P Transition Chinese Curriculum Portfolio | Adventures of Metal Radical",
+        kp_subtitle: "Solely coordinated and designed by Ivy Li Zhu: a 3-session K2/K3 differentiated Chinese cultural curriculum centered on the character 金 (Gold/Metal) and its radical 釒, uniting original storybooks, heritage art, interactive literacy games, traditional motifs, and Tang poetry.",
+        tab1_t: "Session 1 | Character 金 & National Treasures",
+        tab1_s: "Storybook · K2/K3 Tiered Art · Interactive Game",
+        tab2_t: "Session 2 | Radical 釒 Words & Fridge Magnets",
+        tab2_s: "Audio Flashcards · Traditional Motif DIY Studio",
+        tab3_t: "Session 3 | Tang Poem 'Golden Robe' Storybook",
+        tab3_s: "15-Page Interactive Reader · Bilingual Audio",
+        s1_h1: "1. Original Storybook & 'Metal Radical Guess Game'",
+        s1_d1: "Introduces the evolution of 金 from oracle bone script, paired with an interactive classroom whiteboard game where young learners hunt for 釒-radical characters.",
+        s1_game_desc: "Built specifically for interactive whiteboards and tablets with illustrated character cards and instant audio feedback. Click below to launch the live classroom game.",
+        s1_play_btn: "Launch Live 'Metal Radical' Game",
+        s1_h2: "2. K2 vs. K3 Differentiated Heritage Worksheets",
+        s1_d2: "Tailored to fine-motor readiness and vocabulary depth across K2 and K3, pairing cultural discovery with pre-writing scaffolding.",
+        tier_k2: "K2 Tier | Han Dynasty Gold Ingot",
+        tier_k3: "K3 Tier | Sanxingdui Golden Mask",
+        k2_title: "K2 Worksheet: Han Dynasty Gold Ingot (上字大褭蹏金)",
+        k2_desc: "Features clean, broad outlines ideal for K2 fine-motor learners, combining 金 stroke practice with golden foil collage to build early writing confidence.",
+        k3_title: "K3 Worksheet: Sanxingdui Golden Mask (三星堆黃金面具)",
+        k3_desc: "Challenges K3 learners with intricate archaeological patterns alongside 釒-radical recognition and vocabulary extension.",
+        s2_h1: "1. Interactive Studio: Traditional Motif Fridge Magnet DIY",
+        s2_d1: "Blends classic Chinese Hui (key-fret) and Cloud motifs with everyday metal objects so children master 釒-radical words through hands-on design. Try mixing and matching!",
+        speak_yue: "🔊 Cantonese Audio",
+        speak_mando: "🔊 Putonghua Audio",
+        diy_l1: "1. Choose a Traditional Chinese Border Motif",
+        frame_hui: "Hui Pattern (Endless Harmony)",
+        frame_yun: "Cloud Pattern (Auspicious Clouds)",
+        diy_l2: "2. Choose an Everyday Metal Radical Object",
+        item_coin: "Copper Coin (銅錢)",
+        item_piano: "Piano (鋼琴)",
+        item_clock: "Alarm Clock (鬧鐘)",
+        item_nail: "Iron Nail (鐵釘)",
+        diy_l3: "Classroom Sample Reference",
+        s2_h2: "2. Metal Radical Audio Flashcard Gallery (Click to Listen)",
+        s2_d2: "Covers 12 core 釒-radical characters. Tap any illustrated flashcard below to hear its pronunciation and everyday word pairings.",
+        s3_h1: "Original 15-Page Interactive Storybook: Tang Poem 'Jin Lv Yi'",
+        s3_d1: "Adapts the Tang Dynasty poem 'Golden Thread Robe' into a 15-page illustrated story teaching young learners to cherish time, paired with a DIY costume craft. Flip through all 15 pages below!",
+        prev_page: "← Previous",
+        next_page: "Next Page →",
+        poem_yue: "🔊 Recite in Cantonese",
+        poem_mando: "🔊 Recite in Putonghua"
+      }
+    };
+
+    let currentLang = "zh";
+    let currentTier = "k2";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const d = i18n[lang] || i18n.zh;
+      document.documentElement.lang = lang === "en" ? "en" : lang === "zh-Hans" ? "zh-Hans" : "zh-Hant";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll(".lang-opt").forEach((b) => {
+        const act = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-checked", act ? "true" : "false");
+      });
+      updateTierUI();
+      updateBookIndicator();
+    }
+
+    document.querySelectorAll(".lang-opt").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    // Session Tabs
+    document.querySelectorAll(".session-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-tab");
+        document.querySelectorAll(".session-tab").forEach((t) => {
+          const act = t === tab;
+          t.classList.toggle("is-active", act);
+          t.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        document.querySelectorAll(".session-pane").forEach((p) => {
+          p.classList.toggle("is-active", p.id === "pane-" + id);
+        });
+      });
+    });
+
+    // Session 1 K2 / K3 Tier Switcher
+    function updateTierUI() {
+      const d = i18n[currentLang] || i18n.zh;
+      const img = document.getElementById("tierImg");
+      const title = document.getElementById("tierTitle");
+      const desc = document.getElementById("tierDesc");
+      if (currentTier === "k2") {
+        img.src = "assets/l1_k2_demo.jpg";
+        title.textContent = d.k2_title;
+        desc.textContent = d.k2_desc;
+      } else {
+        img.src = "assets/l1_k3_demo.jpg";
+        title.textContent = d.k3_title;
+        desc.textContent = d.k3_desc;
+      }
+    }
+    document.querySelectorAll("[data-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTier = btn.getAttribute("data-tier");
+        document.querySelectorAll("[data-tier]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        updateTierUI();
+      });
+    });
+
+    // Speech helper (Cantonese / Putonghua)
+    function speak(text, langCode) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langCode;
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Session 2 Interactive DIY Magnet Studio
+    const magnetItems = {
+      coin:  { word: "銅錢", speak: "銅錢，銅和錢都是金字部首", icon: "assets/l2_icon_coin.jpg",  demo: "assets/l2_demo_coin.jpg" },
+      piano: { word: "鋼琴", speak: "鋼琴，鋼是金字部首",       icon: "assets/l2_icon_piano.jpg", demo: "assets/l2_demo_piano.jpg" },
+      clock: { word: "鬧鐘", speak: "鬧鐘，鐘是金字部首",       icon: "assets/l2_icon_clock.jpg", demo: "assets/l2_demo_clock.jpg" },
+      nail:  { word: "鐵釘", speak: "鐵釘，鐵和釘都是金字部首", icon: "assets/l2_icon_nail.jpg",  demo: "assets/l2_demo_nail.jpg" }
+    };
+    let currentItem = "coin";
+
+    document.querySelectorAll("[data-frame]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.getAttribute("data-frame");
+        document.getElementById("magnetFrame").src = f === "hui" ? "assets/l2_frame_hui.png" : "assets/l2_frame_yun.png";
+        document.querySelectorAll("[data-frame]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    document.querySelectorAll("[data-item]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentItem = btn.getAttribute("data-item");
+        const cfg = magnetItems[currentItem];
+        document.getElementById("magnetIcon").src = cfg.icon;
+        document.getElementById("magnetWord").textContent = cfg.word;
+        document.getElementById("magnetRealDemo").src = cfg.demo;
+        document.querySelectorAll("[data-item]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    document.getElementById("btnSpeakYue").addEventListener("click", () => speak(magnetItems[currentItem].speak, "zh-HK"));
+    document.getElementById("btnSpeakMando").addEventListener("click", () => speak(magnetItems[currentItem].speak, "zh-CN"));
+
+    document.querySelectorAll(".word-card").forEach((card) => {
+      card.addEventListener("click", () => speak(card.getAttribute("data-speak"), "zh-HK"));
+    });
+
+    // Session 3 Interactive 15-Page Storybook Reader
+    let bookPage = 1;
+    const totalPages = 15;
+    function updateBookIndicator() {
+      const el = document.getElementById("bookPageIndicator");
+      if (currentLang === "en") el.textContent = `Page ${bookPage} / ${totalPages}`;
+      else if (currentLang === "zh-Hans") el.textContent = `第 ${bookPage} / ${totalPages} 页`;
+      else el.textContent = `第 ${bookPage} / ${totalPages} 頁`;
+    }
+    function setBookPage(n) {
+      bookPage = Math.max(1, Math.min(totalPages, n));
+      const pad = String(bookPage).padStart(2, "0");
+      document.getElementById("bookPageImg").src = `assets/l3_p${pad}.jpg`;
+      updateBookIndicator();
+    }
+    document.getElementById("btnPrevPage").addEventListener("click", () => setBookPage(bookPage - 1));
+    document.getElementById("btnNextPage").addEventListener("click", () => setBookPage(bookPage + 1));
+
+    const poemText = "金縷衣，唐，杜秋娘。勸君莫惜金縷衣，勸君惜取少年時。花開堪折直須折，莫待無花空折枝。";
+    document.getElementById("btnPoemYue").addEventListener("click", () => speak(poemText, "zh-HK"));
+    document.getElementById("btnPoemMando").addEventListener("click", () => speak(poemText, "zh-CN"));
+  </script>
+</body>
+</html>
